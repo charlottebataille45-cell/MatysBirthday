@@ -1,846 +1,402 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, interactive-widget=resizes-content" />
-  <title>16 ANS MATYS — Warning Teen Spirit</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+  <meta name="theme-color" content="#090812">
+  <meta name="description" content="Réponse à l'invitation des 16 ans de Matys.">
+  <title>16 ans Matys — C'est ton moment !</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg: #0b0b0e;
-      --card: #16161c;
-      --input: #22222b;
-      --yellow: #FFD600;
-      --red: #EF4444;
-      --green: #10B981;
-      --text: #F4F4F5;
-      --muted: #A1A1AA;
-      --border: #2c2c36;
+      color-scheme: dark;
+      --bg:#090812; --panel:#151321; --panel-2:#1d1a2c; --field:#211e31;
+      --text:#f8f7ff; --muted:#aaa5bd; --line:#39334d;
+      --yellow:#ffe600; --pink:#ff2e93; --blue:#19baff; --purple:#a855f7;
+      --green:#19e6a1; --red:#ff5475; --radius:20px;
+      --shadow:0 12px 32px rgba(0,0,0,.28);
+      --glow:0 0 22px rgba(168,85,247,.16),0 0 24px rgba(25,186,255,.10);
     }
-
-    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
-
-    html, body {
-      font-family: 'Inter', sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      min-height: 100dvh;
-      overflow-x: hidden;
-      padding-bottom: 24px;
-    }
-
-    .hazard-tape {
-      height: 10px;
-      background: repeating-linear-gradient(-45deg, var(--yellow), var(--yellow) 12px, #111 12px, #111 24px);
-    }
-
-    /* Bouton discret Orga (Matys) */
-    .admin-trigger {
-      position: fixed;
-      top: 16px;
-      right: 12px;
-      z-index: 60;
-      width: 32px;
-      height: 32px;
-      border-radius: 50%;
-      background: rgba(22, 22, 28, 0.9);
-      border: 1px solid var(--border);
-      color: var(--muted);
-      font-size: 13px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
-    }
-    .admin-trigger.active { color: var(--yellow); border-color: var(--yellow); }
-
-    .container {
-      max-width: 480px;
-      margin: 0 auto;
-      padding: 12px 14px;
-    }
-
-    /* HEADER COMPACT ADO */
-    .hero {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 12px 14px;
-      margin-bottom: 10px;
-      padding-right: 42px;
-    }
-
-    .speed-sign {
-      flex-shrink: 0;
-      width: 52px;
-      height: 52px;
-      border-radius: 50%;
-      background: #fff;
-      border: 6px solid var(--red);
-      color: #111;
-      font-family: 'Anton', sans-serif;
-      font-size: 26px;
-      line-height: 40px;
-      text-align: center;
-      box-shadow: 0 4px 14px rgba(239, 68, 68, 0.35);
-    }
-
-    .hero-info { flex: 1; min-width: 0; }
-    .hero-top { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
-    h1 {
-      font-family: 'Anton', sans-serif;
-      font-size: 21px;
-      color: var(--yellow);
-      letter-spacing: 0.5px;
-      text-transform: uppercase;
-      line-height: 1;
-    }
-    .tag-teen {
-      background: var(--red);
-      color: #fff;
-      font-size: 10px;
-      font-weight: 800;
-      padding: 2px 6px;
-      border-radius: 4px;
-      text-transform: uppercase;
-    }
-
-    .info-pill {
-      margin-top: 6px;
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      background: rgba(255, 214, 0, 0.14);
-      border: 1px solid var(--yellow);
-      color: var(--yellow);
-      font-size: 12px;
-      font-weight: 700;
-      padding: 4px 10px;
-      border-radius: 999px;
-      cursor: pointer;
-    }
-
-    /* CARDS ULTRA COMPACTES */
-    .card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 12px 14px;
-      margin-bottom: 10px;
-    }
-
-    .step-title {
-      font-family: 'Anton', sans-serif;
-      font-size: 15px;
-      color: var(--yellow);
-      letter-spacing: 0.6px;
-      text-transform: uppercase;
-      margin-bottom: 8px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-    }
-
-    select, input[type="number"], textarea {
-      width: 100%;
-      background: var(--input);
-      border: 1.5px solid var(--border);
-      color: var(--text);
-      border-radius: 10px;
-      padding: 10px 12px;
-      font-size: 16px; /* >= 16px évite le zoom auto iOS/Android */
-      font-family: 'Inter', sans-serif;
-      outline: none;
-    }
-    select:focus, input:focus, textarea:focus { border-color: var(--yellow); }
-
-    /* CHOIX PRÉSENCE EN CHIPS TACTILES */
-    .presence-pills {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 8px;
-    }
-    .p-pill {
-      background: var(--input);
-      border: 2px solid var(--border);
-      border-radius: 12px;
-      padding: 9px 5px;
-      text-align: center;
-      cursor: pointer;
-      font-size: 12px;
-      font-weight: 700;
-      line-height: 1.25;
-      transition: 0.15s;
-    }
-    .p-pill span { display: block; font-size: 19px; margin-bottom: 3px; }
-    .p-pill.selected[data-val="Dort sur place"] { border-color: var(--green); background: rgba(16,185,129,0.18); color: #6ee7b7; }
-    .p-pill.selected[data-val="Soirée uniquement"] { border-color: var(--yellow); background: rgba(255,214,0,0.18); color: var(--yellow); }
-    .p-pill.selected[data-val="Ne vient pas"] { border-color: var(--red); background: rgba(239,68,68,0.18); color: #fca5a5; }
-
-    /* STEPPERS COMPACTS SUR 2 COLONNES */
-    .gear-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
-    }
-    .gear-box {
-      background: var(--input);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 10px;
-      text-align: center;
-    }
-    .gear-box strong { display: block; font-size: 13px; margin-bottom: 2px; }
-    .gear-box small { display: block; font-size: 11px; color: var(--muted); margin-bottom: 8px; }
-    .stepper {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-    }
-    .s-btn {
-      width: 34px;
-      height: 34px;
-      border-radius: 8px;
-      border: none;
-      background: #32323e;
-      color: var(--yellow);
-      font-size: 19px;
-      font-weight: 800;
-      cursor: pointer;
-    }
-    .s-val {
-      width: 48px !important;
-      padding: 6px 2px !important;
-      text-align: center;
-      font-weight: 800;
-      font-size: 16px !important;
-      background: #121216 !important;
-    }
-
-    .submit-btn {
-      width: 100%;
-      background: var(--yellow);
-      color: #000;
-      border: none;
-      border-radius: 12px;
-      padding: 14px;
-      font-family: 'Anton', sans-serif;
-      font-size: 18px;
-      letter-spacing: 0.8px;
-      text-transform: uppercase;
-      cursor: pointer;
-      box-shadow: 0 4px 16px rgba(255, 214, 0, 0.25);
-    }
-    .submit-btn:disabled { opacity: 0.6; }
-
-    /* BANNIÈRE DISCRÈTE (SANS GROS CADRE BLOQUANT) */
-    .banner {
-      padding: 8px 12px;
-      border-radius: 10px;
-      font-size: 12px;
-      font-weight: 600;
-      margin-bottom: 10px;
-      display: none;
-    }
-    .banner.info { display: block; background: rgba(59,130,246,0.14); border: 1px solid rgba(59,130,246,0.4); color: #93c5fd; }
-    .banner.success { display: block; background: rgba(16,185,129,0.14); border: 1px solid rgba(16,185,129,0.4); color: #6ee7b7; }
-    .banner.error { display: block; background: rgba(239,68,68,0.14); border: 1px solid rgba(239,68,68,0.4); color: #fca5a5; }
-
-    .maj-note { font-size: 11px; color: var(--green); margin-top: 6px; }
-    .hidden { display: none !important; }
-
-    /* ==================== VUE ORGA COMPACTE (MATYS) ==================== */
-    .kpi-row {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 6px;
-      margin-bottom: 10px;
-    }
-    .kpi {
-      background: var(--input);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 7px 4px;
-      text-align: center;
-    }
-    .kpi b { font-family: 'Anton', sans-serif; font-size: 21px; color: var(--yellow); display: block; line-height: 1.1; }
-    .kpi span { font-size: 10px; color: var(--muted); display: block; }
-
-    /* STOCK MAISON AVEC BOUTONS +/- (ZÉRO CLAVIER PAR DÉFAUT) */
-    .stock-bar {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 8px;
-      background: rgba(255,214,0,0.06);
-      border: 1px dashed rgba(255,214,0,0.5);
-      border-radius: 10px;
-      padding: 8px 10px;
-      margin-bottom: 10px;
-      font-size: 11px;
-      font-weight: 700;
-    }
-    .stock-item { display: flex; flex-direction: column; gap: 5px; }
-    .stock-stepper { display: flex; align-items: center; justify-content: space-between; gap: 4px; }
-    .stock-stepper .s-btn { width: 30px; height: 30px; font-size: 17px; }
-    .stock-stepper .s-val { width: 38px !important; padding: 4px 2px !important; font-size: 15px !important; }
-
-    .alert-box {
-      padding: 9px 12px;
-      border-radius: 10px;
-      font-size: 12px;
-      font-weight: 700;
-      margin-bottom: 10px;
-      line-height: 1.35;
-    }
-    .alert-box.ok { background: rgba(16,185,129,0.15); border: 1px solid var(--green); color: #6ee7b7; }
-    .alert-box.warn { background: rgba(239,68,68,0.15); border: 1px solid var(--red); color: #fca5a5; }
-
-    /* FILTRES RAPIDES ORGA */
-    .filter-tabs {
-      display: flex;
-      gap: 6px;
-      overflow-x: auto;
-      padding-bottom: 6px;
-      margin-bottom: 8px;
-    }
-    .f-tab {
-      background: var(--input);
-      border: 1px solid var(--border);
-      color: var(--muted);
-      padding: 5px 10px;
-      border-radius: 999px;
-      font-size: 11px;
-      font-weight: 700;
-      white-space: nowrap;
-      cursor: pointer;
-    }
-    .f-tab.active { background: var(--yellow); color: #000; border-color: var(--yellow); }
-
-    /* LISTE CARTES INVITÉS */
-    .guest-list { display: flex; flex-direction: column; gap: 8px; }
-    .g-item {
-      background: var(--input);
-      border: 1px solid var(--border);
-      border-radius: 11px;
-      padding: 10px 12px;
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-    }
-    .g-top {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-    }
-    .g-name { font-weight: 800; font-size: 14px; }
-    .g-badges { display: flex; align-items: center; gap: 5px; flex-wrap: wrap; }
-
-    .badge {
-      padding: 3px 8px;
-      border-radius: 6px;
-      font-size: 11px;
-      font-weight: 800;
-      letter-spacing: 0.2px;
-    }
-    .b-sleep { background: rgba(16,185,129,0.22); color: #6ee7b7; border: 1px solid rgba(16,185,129,0.4); }
-    .b-party { background: rgba(255,214,0,0.2); color: var(--yellow); border: 1px solid rgba(255,214,0,0.4); }
-    .b-no { background: rgba(239,68,68,0.2); color: #fca5a5; border: 1px solid rgba(239,68,68,0.4); }
-    .b-wait { background: rgba(161,161,170,0.16); color: #a1a1aa; }
-    .b-gear { background: #2c2c38; color: #e4e4e7; font-weight: 700; }
-
-    .g-meta {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-end;
-      gap: 8px;
-      font-size: 12px;
-      color: var(--muted);
-    }
-    /* Texte note lisible (plus de code brut) */
-    .g-note { color: #e4e4e7; flex: 1; word-break: break-word; }
-    .g-date { font-size: 10px; color: #71717a; white-space: nowrap; }
-    .edit-mini {
-      background: #2e2e3a;
-      border: 1px solid var(--border);
-      color: var(--yellow);
-      padding: 4px 8px;
-      border-radius: 6px;
-      font-size: 11px;
-      font-weight: 700;
-      cursor: pointer;
-    }
-
-    /* MODALE INFOS */
-    .modal-bg {
-      position: fixed; inset: 0; background: rgba(0,0,0,0.82); z-index: 100;
-      display: none; align-items: center; justify-content: center; padding: 14px;
-    }
-    .modal-bg.open { display: flex; }
-    .modal-card {
-      background: var(--card); border: 2px solid var(--yellow); border-radius: 16px;
-      width: 100%; max-width: 400px; padding: 18px; position: relative;
-    }
-    .m-close {
-      position: absolute; top: 12px; right: 12px; width: 28px; height: 28px;
-      border-radius: 50%; border: none; background: var(--input); color: #fff; font-weight: 800; cursor: pointer;
-    }
-    .m-row {
-      background: var(--input); border-left: 3px solid var(--yellow);
-      padding: 10px 12px; border-radius: 8px; margin-bottom: 8px;
-    }
-    .m-row small { display: block; font-size: 10px; color: var(--muted); text-transform: uppercase; font-weight: 700; }
-    .m-row p { font-size: 14px; font-weight: 700; margin-top: 2px; }
-    .m-row a { color: var(--yellow); text-decoration: none; }
-
-    /* QUAND LE CLAVIER S'OUVRE : COMPACTAGE AUTOMATIQUE */
-    body.keyboard-open .hero { display: none; }
-    body.keyboard-open .hazard-tape { display: none; }
-    body.keyboard-open .admin-trigger { display: none; }
-    body.keyboard-open .container { padding-top: 8px; }
+    *{box-sizing:border-box}
+    html{min-height:100%;background:var(--bg);scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+    body{margin:0;min-height:100vh;min-height:100dvh;overflow-x:hidden;background:radial-gradient(ellipse at 12% 0%,rgba(168,85,247,.18),transparent 34rem),radial-gradient(ellipse at 100% 38%,rgba(25,186,255,.12),transparent 30rem),var(--bg);color:var(--text);font-family:Inter,system-ui,sans-serif;padding:0 0 calc(24px + env(safe-area-inset-bottom))}
+    button,input,select,textarea{font:inherit} button{touch-action:manipulation}
+    button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--yellow);outline-offset:3px}
+    .noise{position:fixed;inset:0;pointer-events:none;opacity:.12;z-index:-1;background-image:radial-gradient(#fff 0.55px,transparent .55px);background-size:8px 8px;mask-image:linear-gradient(to bottom,#000,transparent 85%)}
+    .top-stripe{height:7px;background:repeating-linear-gradient( -45deg,var(--yellow) 0 12px,#171321 12px 24px)}
+    .shell{width:min(100% - 28px,620px);margin:0 auto;padding:18px 0 28px}
+    .admin-trigger{position:fixed;top:max(12px,env(safe-area-inset-top));right:max(12px,env(safe-area-inset-right));z-index:30;width:46px;height:46px;border:1px solid rgba(255,255,255,.18);border-radius:16px;background:rgba(21,19,33,.92);color:#c9c4d9;font-size:19px;box-shadow:var(--shadow);backdrop-filter:blur(12px);cursor:pointer}
+    .admin-trigger.active{color:var(--yellow);border-color:var(--yellow);box-shadow:0 0 18px rgba(255,230,0,.22)}
+    .hero{position:relative;overflow:hidden;display:flex;align-items:center;gap:15px;margin:0 0 16px;padding:20px 68px 20px 18px;border:1px solid rgba(168,85,247,.6);border-radius:24px;background:linear-gradient(120deg,rgba(35,25,57,.98),rgba(17,17,31,.96) 58%,rgba(27,20,47,.98));box-shadow:var(--glow),var(--shadow)}
+    .hero:before{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(110deg,transparent 35%,rgba(25,186,255,.10),transparent 70%)}
+    .hero-number{position:relative;flex:0 0 68px;width:68px;height:68px;display:grid;place-items:center;border:5px solid var(--pink);border-radius:50%;background:#fff;color:#111;font:42px/1 Anton,sans-serif;box-shadow:0 0 0 4px rgba(25,186,255,.22),0 0 24px rgba(255,46,147,.35)}
+    .hero-info{min-width:0;position:relative}.eyebrow{display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin-bottom:5px;color:var(--pink);font-size:10px;font-weight:900;letter-spacing:1.6px;text-transform:uppercase}
+    h1{margin:0;color:var(--yellow);font:clamp(25px,6vw,36px)/.98 Anton,sans-serif;letter-spacing:.5px;text-transform:uppercase;text-shadow:3px 3px 0 #51208b,0 0 18px rgba(255,230,0,.2)}
+    .hero-sub{margin:7px 0 0;color:#e5ddff;font-size:13px;font-weight:700}.info-pill{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:42px;margin-top:12px;padding:8px 13px;border:1px solid rgba(255,230,0,.75);border-radius:999px;background:rgba(255,230,0,.10);color:var(--yellow);font-size:12px;font-weight:800;cursor:pointer}
+    .hero-sticker{position:absolute;right:17px;bottom:13px;font-size:35px;transform:rotate(12deg);filter:drop-shadow(0 4px 8px #000)}
+    .banner{display:none;margin:0 0 13px;padding:12px 14px;border:1px solid var(--line);border-radius:14px;font-size:13px;font-weight:700;line-height:1.45}
+    .banner.info,.banner.success,.banner.error{display:block}.banner.info{background:rgba(25,186,255,.10);border-color:rgba(25,186,255,.45);color:#9be3ff}.banner.success{background:rgba(25,230,161,.10);border-color:rgba(25,230,161,.45);color:#8fffd5}.banner.error{background:rgba(255,84,117,.10);border-color:rgba(255,84,117,.5);color:#ffb1c0}
+    .card{position:relative;margin:0 0 13px;padding:17px;border:1px solid var(--line);border-radius:var(--radius);background:linear-gradient(145deg,rgba(27,24,43,.98),rgba(17,16,28,.98));box-shadow:var(--shadow)}
+    .card:after{content:"";position:absolute;left:18px;top:-1px;width:64px;height:2px;background:linear-gradient(90deg,var(--blue),var(--pink));border-radius:4px}
+    .step-title{display:flex;align-items:center;gap:10px;margin:0 0 13px;color:#fff;font:20px/1 Anton,sans-serif;letter-spacing:.45px;text-transform:uppercase}
+    .step-no{flex:0 0 30px;width:30px;height:30px;display:grid;place-items:center;border-radius:50%;background:var(--yellow);color:#171321;font:19px/1 Anton,sans-serif;box-shadow:0 0 14px rgba(255,230,0,.22)}
+    .step-hint{margin:-5px 0 12px 40px;color:var(--muted);font-size:12px;line-height:1.45}
+    select,textarea,input[type=number]{display:block;width:100%;min-height:52px;padding:13px 14px;border:1px solid #49425f;border-radius:14px;background:var(--field);color:var(--text);font-size:16px;line-height:1.3}
+    select{appearance:none;padding-right:42px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='18' viewBox='0 0 24 24' fill='none' stroke='%23ffe600' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 14px center}
+    textarea{min-height:100px;resize:vertical;line-height:1.5}textarea::placeholder{color:#89839d}
+    .maj-note{margin-top:10px;color:#8fffd5;font-size:12px;font-weight:700;line-height:1.4}.hidden{display:none!important}
+    .presence-pills{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
+    .p-pill{min-width:0;min-height:112px;padding:12px 7px;border:2px solid #403a54;border-radius:17px;background:linear-gradient(150deg,#252137,#191726);color:#f4f1ff;text-align:center;font-size:12px;font-weight:800;line-height:1.3;cursor:pointer;transition:transform .16s,border-color .16s,background .16s,box-shadow .16s}
+    .p-pill:active{transform:scale(.97)}.p-pill span{display:block;margin-bottom:8px;font-size:29px;line-height:1}
+    .p-pill.selected{transform:translateY(-2px);box-shadow:0 0 18px rgba(168,85,247,.2)}
+    .p-pill.selected[data-val="Dort sur place"]{border-color:var(--green);background:rgba(25,230,161,.13);color:#9bffdb;box-shadow:0 0 18px rgba(25,230,161,.18)}
+    .p-pill.selected[data-val="Soirée uniquement"]{border-color:var(--yellow);background:rgba(255,230,0,.12);color:#fff18a;box-shadow:0 0 18px rgba(255,230,0,.14)}
+    .p-pill.selected[data-val="Ne vient pas"]{border-color:var(--pink);background:rgba(255,46,147,.12);color:#ff9acb;box-shadow:0 0 18px rgba(255,46,147,.16)}
+    .gear-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.gear-box{min-width:0;padding:14px 10px;border:1px solid #47405d;border-radius:17px;background:linear-gradient(145deg,#242039,#191725);text-align:center}
+    .gear-icon{font-size:27px;line-height:1.2}.gear-box strong{display:block;margin:6px 0 3px;font-size:13px;line-height:1.3}.gear-box small{display:block;min-height:28px;color:var(--muted);font-size:11px;line-height:1.35}
+    .stepper{display:flex;align-items:center;justify-content:center;gap:9px;margin-top:11px}.s-btn{flex:0 0 46px;width:46px;height:46px;border:1px solid rgba(255,255,255,.12);border-radius:13px;background:linear-gradient(145deg,#3b315a,#252137);color:var(--yellow);font-size:25px;font-weight:900;cursor:pointer;box-shadow:0 4px 10px rgba(0,0,0,.2)}.s-btn:active{transform:scale(.94)}.s-val{width:54px!important;min-height:46px!important;padding:5px!important;border:1px solid #49425f!important;border-radius:12px!important;background:#100e19!important;color:#fff!important;text-align:center;font-size:19px!important;font-weight:900}
+    .submit-btn{position:relative;display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:60px;margin:4px 0 12px;padding:14px 18px;border:0;border-radius:17px;background:linear-gradient(100deg,#fff000,#ffbd00);color:#171321;font:24px/1 Anton,sans-serif;letter-spacing:.7px;text-transform:uppercase;box-shadow:0 7px 0 #a96a00,0 12px 25px rgba(255,190,0,.22);cursor:pointer;transition:transform .15s,filter .15s}
+    .submit-btn:active{transform:translateY(3px);box-shadow:0 4px 0 #a96a00,0 8px 18px rgba(255,190,0,.2)}.submit-btn:disabled{opacity:.6;filter:grayscale(.4);cursor:wait;transform:none}
+    .fine-print{text-align:center;color:#817b91;font-size:11px;line-height:1.5}
+    /* Organisation */
+    .admin-heading{display:flex;align-items:center;justify-content:space-between;gap:10px}.admin-heading .step-title{margin:0}.sync-btn{min-height:42px;padding:8px 12px;border:1px solid rgba(25,186,255,.5);border-radius:12px;background:rgba(25,186,255,.10);color:#9be3ff;font-size:12px;font-weight:800;cursor:pointer}
+    .kpi-row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin:15px 0}.kpi{padding:14px 10px;border:1px solid #45405b;border-radius:16px;background:linear-gradient(145deg,#242039,#191725);text-align:center}.kpi b{display:block;color:var(--yellow);font:32px/1 Anton,sans-serif}.kpi span{display:block;margin-top:5px;color:var(--muted);font-size:11px;font-weight:700}.kpi.sleep b{color:var(--green)}
+    .subheading{margin:0 0 10px;color:#f4f0ff;font-size:13px;font-weight:900}.stock-bar{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin-bottom:13px}.stock-item{padding:12px 9px;border:1px dashed rgba(255,230,0,.45);border-radius:15px;background:rgba(255,230,0,.055)}.stock-item>span{display:block;text-align:center;color:#fff1a0;font-size:11px;font-weight:800}.stock-stepper{display:flex;align-items:center;justify-content:center;gap:7px;margin-top:9px}.stock-stepper .s-btn{flex-basis:40px;width:40px;height:40px}.stock-stepper .s-val{width:48px!important;min-height:40px!important;font-size:16px!important}
+    .alert-box{margin:0 0 14px;padding:12px 13px;border:1px solid;border-radius:14px;font-size:12px;font-weight:700;line-height:1.5}.alert-box.ok{border-color:rgba(25,230,161,.45);background:rgba(25,230,161,.09);color:#9bffdb}.alert-box.warn{border-color:rgba(255,84,117,.5);background:rgba(255,84,117,.09);color:#ffb1c0}
+    .filter-tabs{display:flex;gap:7px;overflow-x:auto;padding:2px 1px 10px;margin:0 -1px 8px;scrollbar-width:thin;scrollbar-color:#51476d transparent}.f-tab{flex:0 0 auto;min-height:40px;padding:8px 13px;border:1px solid #46405a;border-radius:999px;background:#211e31;color:#c4bfd3;font-size:12px;font-weight:800;white-space:nowrap;cursor:pointer}.f-tab.active{border-color:var(--yellow);background:var(--yellow);color:#171321}
+    .guest-list{display:flex;flex-direction:column;gap:9px}.g-item{padding:13px;border:1px solid #403a54;border-radius:15px;background:linear-gradient(145deg,#242039,#191725)}.g-top{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}.g-name{min-width:0;font-size:15px;font-weight:900;overflow-wrap:anywhere}.g-badges{display:flex;align-items:center;justify-content:flex-end;gap:5px;flex-wrap:wrap}.badge{display:inline-flex;align-items:center;min-height:25px;padding:4px 8px;border:1px solid transparent;border-radius:8px;font-size:10px;font-weight:900;white-space:nowrap}.b-sleep{background:rgba(25,230,161,.13);border-color:rgba(25,230,161,.35);color:#9bffdb}.b-party{background:rgba(255,230,0,.12);border-color:rgba(255,230,0,.35);color:#fff18a}.b-no{background:rgba(255,46,147,.12);border-color:rgba(255,46,147,.35);color:#ff9acb}.b-wait{background:rgba(170,165,189,.12);border-color:rgba(170,165,189,.25);color:#d0cada}.b-gear{background:#302b40;color:#e9e5f2}.edit-mini{flex:0 0 40px;min-height:40px;padding:6px;border:1px solid rgba(255,230,0,.35);border-radius:11px;background:rgba(255,230,0,.10);color:var(--yellow);font-size:16px;cursor:pointer}.g-meta{display:flex;align-items:flex-start;justify-content:space-between;gap:8px;margin-top:9px;color:var(--muted);font-size:11px;line-height:1.4}.g-note{flex:1;min-width:0;color:#e2deec;overflow-wrap:anywhere}.g-date{flex:0 0 auto;color:#8d879d;font-size:10px;white-space:nowrap}.empty-state{padding:24px 12px;border:1px dashed #49425f;border-radius:14px;color:var(--muted);text-align:center;font-size:13px}
+    /* Modale et notifications */
+    .modal-bg{position:fixed;inset:0;z-index:80;display:none;align-items:flex-end;justify-content:center;padding:12px 12px calc(12px + env(safe-area-inset-bottom));background:rgba(3,2,9,.78);backdrop-filter:blur(7px)}.modal-bg.open{display:flex}.modal-card{position:relative;width:min(100%,480px);max-height:min(82dvh,720px);overflow:auto;padding:22px 18px 18px;border:1px solid rgba(255,230,0,.65);border-radius:24px;background:linear-gradient(145deg,#211c35,#12101d);box-shadow:0 0 35px rgba(168,85,247,.22);animation:rise .2s ease-out}.modal-title{margin:0 42px 17px 0;color:var(--yellow);font:24px/1 Anton,sans-serif;text-transform:uppercase}.m-close{position:absolute;top:14px;right:14px;width:44px;height:44px;border:1px solid #51496a;border-radius:14px;background:#2b263d;color:#fff;font-size:20px;cursor:pointer}.m-row{margin-bottom:10px;padding:13px;border-left:3px solid var(--blue);border-radius:10px;background:#211e31}.m-row small{display:block;margin-bottom:5px;color:#aaa5bd;font-size:10px;font-weight:900;letter-spacing:.8px;text-transform:uppercase}.m-row p{margin:0;color:#fff;font-size:14px;font-weight:700;line-height:1.5;overflow-wrap:anywhere}.m-row a{color:var(--yellow);text-decoration:none}
+    .toast{position:fixed;left:50%;bottom:calc(16px + env(safe-area-inset-bottom));z-index:120;width:min(calc(100% - 28px),500px);padding:13px 16px;border:1px solid #51496a;border-radius:15px;background:#211e31;color:#fff;font-size:13px;font-weight:800;line-height:1.4;box-shadow:0 12px 35px rgba(0,0,0,.45);opacity:0;pointer-events:none;transform:translate(-50%,18px);transition:opacity .2s,transform .2s}.toast.show{opacity:1;transform:translate(-50%,0)}.toast.success{border-color:rgba(25,230,161,.6)}.toast.error{border-color:rgba(255,84,117,.7)}
+    .footer-note{margin-top:17px;color:#716b82;text-align:center;font-size:10px}
+    @keyframes rise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+    @media(min-width:560px){.shell{padding-top:26px}.hero{padding:24px 78px 24px 24px}.card{padding:20px}.presence-pills{gap:12px}.p-pill{min-height:126px;font-size:13px}.p-pill span{font-size:34px}.kpi-row{grid-template-columns:repeat(4,minmax(0,1fr))}.modal-bg{align-items:center}.modal-card{padding:24px}}
+    @media(max-width:370px){.shell{width:calc(100% - 20px);padding-top:12px}.hero{gap:11px;padding:15px 56px 15px 12px;border-radius:19px}.hero-number{flex-basis:56px;width:56px;height:56px;font-size:35px}.hero-sticker{right:10px;font-size:28px}.hero-sub{font-size:11px}.info-pill{font-size:11px;padding:7px 10px}.card{padding:13px;border-radius:17px}.step-title{font-size:18px}.presence-pills{gap:6px}.p-pill{min-height:104px;padding:10px 4px;font-size:10px}.p-pill span{font-size:25px}.gear-grid{gap:7px}.gear-box{padding:11px 6px}.gear-box strong{font-size:11px}.gear-box small{font-size:10px}.stepper{gap:5px}.s-btn{flex-basis:42px;width:42px;height:44px}.s-val{width:45px!important}.g-top{flex-direction:column}.g-badges{justify-content:flex-start}.g-meta{flex-direction:column}.g-date{white-space:normal}}
+    @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}}
   </style>
 </head>
 <body>
+  <div class="noise" aria-hidden="true"></div><div class="top-stripe" aria-hidden="true"></div>
+  <button class="admin-trigger" id="toggleAdminBtn" type="button" title="Espace organisateur" aria-label="Ouvrir l'espace organisateur">⚙️</button>
+  <main class="shell">
+    <header class="hero">
+      <div class="hero-number" aria-hidden="true">16</div>
+      <div class="hero-info"><div class="eyebrow">★ Warning · Teen spirit ★</div><h1>16 ans Matys</h1><p class="hero-sub">C'est ton moment. On compte sur toi !</p><button class="info-pill" id="openInfoBtn" type="button">📍 Date, adresse & contact</button></div>
+      <div class="hero-sticker" aria-hidden="true">😎</div>
+    </header>
 
-  <div class="hazard-tape"></div>
-  <button class="admin-trigger" id="toggleAdminBtn" title="Orga Matys">⚙️</button>
-
-  <div class="container">
-    <!-- HEADER COMPACT -->
-    <div class="hero">
-      <div class="speed-sign">16</div>
-      <div class="hero-info">
-        <div class="hero-top">
-          <h1>16 ANS MATYS</h1>
-          <span class="tag-teen">⚠️ Teen Spirit</span>
-        </div>
-        <button class="info-pill" id="openInfoBtn">📍 Date, Adresse & Contact</button>
-      </div>
-    </div>
-
-    <!-- ==================== VUE ADO / INVITÉ ==================== -->
-    <div id="guestView">
-      <div id="syncBanner" class="banner info">⏳ Chargement...</div>
-
-      <!-- 1. PRÉNOM -->
-      <div class="card">
-        <div class="step-title">1. Ton prénom</div>
-        <select id="guestSelect">
-          <option value="">-- Choisis ton prénom --</option>
-        </select>
-        <div id="existingMsg" class="maj-note hidden"></div>
-      </div>
-
-      <!-- FORMULAIRE -->
+    <section id="guestView" aria-label="Réponse à l'invitation">
+      <div id="syncBanner" class="banner info" role="status" aria-live="polite">⏳ Chargement de la liste des invités…</div>
+      <section class="card">
+        <h2 class="step-title"><span class="step-no">01</span> C'est qui ?</h2>
+        <p class="step-hint">Retrouve ton prénom dans la liste.</p>
+        <select id="guestSelect" aria-label="Choisis ton prénom"><option value="">-- Choisis ton prénom --</option></select>
+        <div id="existingMsg" class="maj-note hidden" role="status"></div>
+      </section>
       <div id="formBody" class="hidden">
-        <!-- 2. PRÉSENCE EN 3 PILLS -->
-        <div class="card">
-          <div class="step-title">2. Tu viens ?</div>
-          <div class="presence-pills">
-            <div class="p-pill" data-val="Dort sur place"><span>🛏️</span>Je dors sur place</div>
-            <div class="p-pill" data-val="Soirée uniquement"><span>🎉</span>Soirée seule</div>
-            <div class="p-pill" data-val="Ne vient pas"><span>❌</span>Pas dispo</div>
+        <section class="card">
+          <h2 class="step-title"><span class="step-no">02</span> Tu fais partie du game ?</h2>
+          <div class="presence-pills" role="group" aria-label="Choix de présence">
+            <button type="button" class="p-pill" data-val="Dort sur place" aria-pressed="false"><span>💤</span>Mode pyjama<br>Je dors sur place</button>
+            <button type="button" class="p-pill" data-val="Soirée uniquement" aria-pressed="false"><span>🎉</span>Mode soirée<br>Je rentre après</button>
+            <button type="button" class="p-pill" data-val="Ne vient pas" aria-pressed="false"><span>😭</span>Je suis out<br>Pas dispo</button>
           </div>
-        </div>
-
-        <!-- 3. LOGISTIQUE DODO -->
-        <div class="card">
-          <div class="step-title">
-            <span>3. Matos Dodo (Apport / Prêt)</span>
-          </div>
+        </section>
+        <section class="card" id="gearCard">
+          <h2 class="step-title"><span class="step-no">03</span> Tu ramènes du matos ?</h2>
+          <p class="step-hint">Même le matos a droit à sa place dans la team.</p>
           <div class="gear-grid">
-            <div class="gear-box">
-              <strong>🎒 Sac(s) couchage</strong>
-              <small>Nombre apporté/prêté</small>
-              <div class="stepper">
-                <button type="button" class="s-btn" onclick="step('bagsIn', -1)">−</button>
-                <input type="number" id="bagsIn" class="s-val" min="0" max="20" value="0" inputmode="numeric" />
-                <button type="button" class="s-btn" onclick="step('bagsIn', 1)">+</button>
-              </div>
-            </div>
-            <div class="gear-box">
-              <strong>🛏️ Airbed / Matelas</strong>
-              <small>Nb de places (1 ou 2)</small>
-              <div class="stepper">
-                <button type="button" class="s-btn" onclick="step('mattressIn', -1)">−</button>
-                <input type="number" id="mattressIn" class="s-val" min="0" max="20" value="0" inputmode="numeric" />
-                <button type="button" class="s-btn" onclick="step('mattressIn', 1)">+</button>
-              </div>
-            </div>
+            <div class="gear-box"><div class="gear-icon">🎒</div><strong>Sac(s) de couchage</strong><small>Nombre apporté ou prêté</small><div class="stepper"><button type="button" class="s-btn" aria-label="Retirer un sac de couchage" onclick="step('bagsIn',-1)">−</button><input type="number" id="bagsIn" class="s-val" min="0" max="20" value="0" inputmode="numeric" aria-label="Nombre de sacs de couchage"><button type="button" class="s-btn" aria-label="Ajouter un sac de couchage" onclick="step('bagsIn',1)">+</button></div></div>
+            <div class="gear-box"><div class="gear-icon">🛏️</div><strong>Matelas gonflables</strong><small>Nombre de places (1 ou 2)</small><div class="stepper"><button type="button" class="s-btn" aria-label="Retirer un matelas" onclick="step('mattressIn',-1)">−</button><input type="number" id="mattressIn" class="s-val" min="0" max="20" value="0" inputmode="numeric" aria-label="Nombre de matelas gonflables"><button type="button" class="s-btn" aria-label="Ajouter un matelas" onclick="step('mattressIn',1)">+</button></div></div>
           </div>
-        </div>
-
-        <!-- 4. INFOS -->
-        <div class="card">
-          <div class="step-title">4. Infos / Allergies (Optionnel)</div>
-          <textarea id="notesIn" rows="2" placeholder="Allergies, heure d'arrivée, prêt matos..."></textarea>
-        </div>
-
-        <button class="submit-btn" id="saveBtn">Valider ma réponse</button>
+        </section>
+        <section class="card">
+          <h2 class="step-title"><span class="step-no">04</span> Un truc à nous dire ?</h2>
+          <p class="step-hint">Allergies, heure d'arrivée, prêt de matériel…</p>
+          <textarea id="notesIn" rows="3" maxlength="500" placeholder="Balance les infos utiles ici…" aria-label="Informations complémentaires"></textarea>
+        </section>
+        <button class="submit-btn" id="saveBtn" type="button">C'est parti ! 🚀</button>
+        <p class="fine-print">Tu peux modifier ta réponse si tes plans changent.</p>
       </div>
-    </div>
+    </section>
 
-    <!-- ==================== VUE ORGA (MATYS) ==================== -->
-    <div id="adminView" class="hidden">
-      <div class="card">
-        <div class="step-title">
-          <span>📊 Pilotage Matys</span>
-          <button class="info-pill" style="margin:0; font-size:11px; padding:3px 9px;" onclick="loadSheet()">🔄 Sync</button>
-        </div>
-
-        <!-- 4 KPIS SUR 1 LIGNE -->
+    <section id="adminView" class="hidden" aria-label="Espace organisateur">
+      <section class="card">
+        <div class="admin-heading"><h2 class="step-title">📊 Pilotage Matys</h2><button class="sync-btn" id="syncBtn" type="button">↻ Actualiser</button></div>
         <div class="kpi-row">
-          <div class="kpi"><b id="kPresent">0</b><span>Présents</span></div>
-          <div class="kpi"><b id="kSleep" style="color:var(--green);">0</b><span>Dodo</span></div>
-          <div class="kpi"><b id="kBags">0</b><span>Sacs</span></div>
-          <div class="kpi"><b id="kMat">0</b><span>Pl. Matelas</span></div>
+          <div class="kpi"><b id="kPresent">0</b><span>Présents</span></div><div class="kpi sleep"><b id="kSleep">0</b><span>Dodo sur place</span></div><div class="kpi"><b id="kBags">0</b><span>Sacs apportés</span></div><div class="kpi"><b id="kMat">0</b><span>Places matelas</span></div>
         </div>
-
-        <!-- STOCK MAISON AVEC BOUTONS +/- (PAS DE CLAVIER INUTILE) -->
+        <h3 class="subheading">🏠 Stock disponible à la maison</h3>
         <div class="stock-bar">
-          <div class="stock-item">
-            <span>🏠 Sacs maison</span>
-            <div class="stock-stepper">
-              <button type="button" class="s-btn" onclick="stepStock('stockBags', -1)">−</button>
-              <input type="number" id="stockBags" class="s-val" min="0" value="0" onchange="renderAdmin()" />
-              <button type="button" class="s-btn" onclick="stepStock('stockBags', 1)">+</button>
-            </div>
-          </div>
-          <div class="stock-item">
-            <span>🏠 Places maison</span>
-            <div class="stock-stepper">
-              <button type="button" class="s-btn" onclick="stepStock('stockMat', -1)">−</button>
-              <input type="number" id="stockMat" class="s-val" min="0" value="0" onchange="renderAdmin()" />
-              <button type="button" class="s-btn" onclick="stepStock('stockMat', 1)">+</button>
-            </div>
-          </div>
+          <div class="stock-item"><span>🎒 Sacs de couchage</span><div class="stock-stepper"><button type="button" class="s-btn" aria-label="Retirer un sac du stock" onclick="stepStock('stockBags',-1)">−</button><input type="number" id="stockBags" class="s-val" min="0" max="99" value="0" inputmode="numeric" aria-label="Stock de sacs"><button type="button" class="s-btn" aria-label="Ajouter un sac au stock" onclick="stepStock('stockBags',1)">+</button></div></div>
+          <div class="stock-item"><span>🛏️ Places matelas</span><div class="stock-stepper"><button type="button" class="s-btn" aria-label="Retirer une place du stock" onclick="stepStock('stockMat',-1)">−</button><input type="number" id="stockMat" class="s-val" min="0" max="99" value="0" inputmode="numeric" aria-label="Stock de places matelas"><button type="button" class="s-btn" aria-label="Ajouter une place au stock" onclick="stepStock('stockMat',1)">+</button></div></div>
         </div>
-
-        <div id="dodoAlert" class="alert-box ok">Calcul...</div>
-
-        <!-- FILTRES -->
-        <div class="filter-tabs" id="filterTabs">
-          <button class="f-tab active" data-f="ALL">Tous (24)</button>
-          <button class="f-tab" data-f="Dort sur place">🛏️ Dodo</button>
-          <button class="f-tab" data-f="Soirée uniquement">🎉 Soirée</button>
-          <button class="f-tab" data-f="WAIT">⏳ Sans rép.</button>
-          <button class="f-tab" data-f="Ne vient pas">❌ Absents</button>
+        <div id="dodoAlert" class="alert-box ok" role="status" aria-live="polite">Calcul des besoins…</div>
+        <h3 class="subheading">👥 Les invités</h3>
+        <div class="filter-tabs" id="filterTabs" role="group" aria-label="Filtrer les invités">
+          <button class="f-tab active" type="button" data-f="ALL" aria-pressed="true">Tous</button><button class="f-tab" type="button" data-f="Dort sur place" aria-pressed="false">🛏️ Dodo</button><button class="f-tab" type="button" data-f="Soirée uniquement" aria-pressed="false">🎉 Soirée</button><button class="f-tab" type="button" data-f="WAIT" aria-pressed="false">⏳ Sans réponse</button><button class="f-tab" type="button" data-f="Ne vient pas" aria-pressed="false">❌ Absents</button>
         </div>
-
-        <!-- LISTE CARTES COMPACTES -->
         <div class="guest-list" id="adminList"></div>
-      </div>
-    </div>
-  </div>
+      </section>
+    </section>
+    <p class="footer-note">16 ANS MATYS · QUE LA FÊTE COMMENCE ✦</p>
+  </main>
 
-  <!-- MODALE INFOS -->
-  <div class="modal-bg" id="infoModal">
-    <div class="modal-card">
-      <button class="m-close" id="closeInfoBtn">✕</button>
-      <div class="step-title" style="font-size:18px; margin-bottom:12px;">🎟️ Infos Invitation</div>
-      <div class="m-row"><small>📅 Date & Heure</small><p id="mDate"></p></div>
-      <div class="m-row"><small>📍 Adresse</small><p id="mAddr"></p></div>
-      <div class="m-row" style="margin-bottom:0;"><small>📞 En cas de souci / retard</small><p><a id="mPhone" href="#"></a></p></div>
-    </div>
+  <div class="modal-bg" id="infoModal" role="presentation" aria-hidden="true">
+    <section class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <button class="m-close" id="closeInfoBtn" type="button" aria-label="Fermer">✕</button>
+      <h2 class="modal-title" id="modalTitle">🎟️ Les infos de la mission</h2>
+      <div class="m-row"><small>📅 Date & heure</small><p id="mDate"></p></div><div class="m-row"><small>📍 Adresse</small><p id="mAddr"></p></div><div class="m-row"><small>📞 En cas de souci ou retard</small><p><a id="mPhone" href="#"></a></p></div>
+    </section>
   </div>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
   <script>
-    // =========================================================================
-    // ⚙️ CONFIGURATION
-    // =========================================================================
+    // CONFIGURATION — URL, date, adresse et code organisateur à renseigner si nécessaire.
     const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbx35KpeQf56iYgI-XA9Ok29vh6xLLI74gb42okgi23PVNZCBdHdyQd2ZN3rACfDXbVB/exec";
-    const PARTY_DATE      = "Samedi 9 Janvier 2027 à partir de 17h00";
-    const PARTY_ADDRESS   = "14 rue du Chateau à Bricy";
-    const CONTACT_PHONE   = "06 31 45 66 20 (Maman de Matys)";
-    const ADMIN_PIN       = "1616";
-    // =========================================================================
+    const PARTY_DATE = "Samedi 9 Janvier 2027 à partir de 19h00";
+    const PARTY_ADDRESS = "Ton adresse complète à Ingré (45140)";
+    const CONTACT_PHONE = "06 XX XX XX XX (Charlotte)";
+    const ADMIN_PIN = "1616";
 
-    const FALLBACK = [
-      "Alix","Andreas","Clément","Eliott","Enzo","Esteban","Florian","Gabin",
-      "Gabriel","Gael","Isis","Laly","Léa","Léo","👑 Matys","Moumouss","Nino",
-      "Nolan","Norah","Robin","Thibault","Timothé","Yohan","Zyad"
-    ].map(name => ({ name, presence: "", sleepingBags: 0, mattresses: 0, notes: "", lastUpdate: "" }));
+    const FALLBACK = ["Alix","Andreas","Clément","Eliott","Enzo","Esteban","Florian","Gabin","Gabriel","Gael","Isis","Laly","Léa","Léo","moi","Moumouss","Nino","Nolan","Norah","Robin","Thibault","Timothé","Yohan","Zyad"]
+      .map(name => ({ name, presence:"", sleepingBags:0, mattresses:0, notes:"", lastUpdate:"" }));
 
     let guests = [...FALLBACK];
     let currentPresence = "";
     let currentFilter = "ALL";
     let adminUnlocked = false;
+    let toastTimer = null;
 
-    // Détection ouverture clavier mobile pour libérer l'espace écran
-    if (window.visualViewport) {
-      const initialH = window.visualViewport.height;
-      window.visualViewport.addEventListener("resize", () => {
-        const isSmall = window.visualViewport.height < initialH * 0.78;
-        document.body.classList.toggle("keyboard-open", isSmall);
-      });
-    }
+    const $ = id => document.getElementById(id);
+    const showToast = (message, type = "info") => {
+      const toast = $("toast");
+      toast.textContent = message;
+      toast.className = `toast show ${type}`;
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toast.classList.remove("show"), 3600);
+    };
+    const showBanner = (message, type = "info") => {
+      const banner = $("syncBanner");
+      banner.className = `banner ${type}`;
+      banner.textContent = message;
+    };
 
-    // Infos Modale
-    document.getElementById("mDate").textContent = PARTY_DATE;
-    document.getElementById("mAddr").textContent = PARTY_ADDRESS;
-    const mPhone = document.getElementById("mPhone");
+    // Informations de l'invitation
+    $("mDate").textContent = PARTY_DATE;
+    $("mAddr").textContent = PARTY_ADDRESS;
+    const mPhone = $("mPhone");
     mPhone.textContent = CONTACT_PHONE;
     mPhone.href = "tel:" + CONTACT_PHONE.replace(/[^0-9+]/g, "");
 
-    const modal = document.getElementById("infoModal");
-    document.getElementById("openInfoBtn").onclick = () => modal.classList.add("open");
-    document.getElementById("closeInfoBtn").onclick = () => modal.classList.remove("open");
-    modal.onclick = e => { if (e.target === modal) modal.classList.remove("open"); };
+    // Modale accessible : fermeture bouton, fond ou touche Echap.
+    const modal = $("infoModal");
+    const openModal = () => { modal.classList.add("open"); modal.setAttribute("aria-hidden","false"); $("closeInfoBtn").focus(); };
+    const closeModal = () => { modal.classList.remove("open"); modal.setAttribute("aria-hidden","true"); $("openInfoBtn").focus(); };
+    $("openInfoBtn").addEventListener("click", openModal);
+    $("closeInfoBtn").addEventListener("click", closeModal);
+    modal.addEventListener("click", e => { if (e.target === modal) closeModal(); });
+    document.addEventListener("keydown", e => { if (e.key === "Escape" && modal.classList.contains("open")) closeModal(); });
 
-    // Toggle Admin
-    document.getElementById("toggleAdminBtn").onclick = () => {
-      const av = document.getElementById("adminView");
-      const gv = document.getElementById("guestView");
-      const btn = document.getElementById("toggleAdminBtn");
-      if (!av.classList.contains("hidden")) {
-        av.classList.add("hidden");
-        gv.classList.remove("hidden");
-        btn.classList.remove("active");
-        return;
+    // Passage entre la vue invité et l'espace organisateur.
+    $("toggleAdminBtn").addEventListener("click", () => {
+      const admin = $("adminView"), guest = $("guestView"), button = $("toggleAdminBtn");
+      if (!admin.classList.contains("hidden")) {
+        admin.classList.add("hidden"); guest.classList.remove("hidden"); button.classList.remove("active");
+        button.setAttribute("aria-label","Ouvrir l'espace organisateur"); window.scrollTo({top:0,behavior:"smooth"}); return;
       }
       if (!adminUnlocked) {
-        if (prompt("Code Orga Matys") !== ADMIN_PIN) return;
+        const pin = prompt("Code organisateur Matys :");
+        if (pin !== ADMIN_PIN) { if (pin !== null) showToast("Code incorrect.","error"); return; }
         adminUnlocked = true;
       }
-      gv.classList.add("hidden");
-      av.classList.remove("hidden");
-      btn.classList.add("active");
-      renderAdmin();
-    };
-
-    // Pills présence
-    document.querySelectorAll(".p-pill").forEach(el => {
-      el.onclick = () => {
-        document.querySelectorAll(".p-pill").forEach(p => p.classList.remove("selected"));
-        el.classList.add("selected");
-        currentPresence = el.dataset.val;
-      };
+      guest.classList.add("hidden"); admin.classList.remove("hidden"); button.classList.add("active");
+      button.setAttribute("aria-label","Revenir à la vue invité"); renderAdmin(); window.scrollTo({top:0,behavior:"smooth"});
     });
+    $("syncBtn").addEventListener("click", loadSheet);
 
-    function step(id, d) {
-      const inp = document.getElementById(id);
-      inp.value = Math.max(0, (parseInt(inp.value, 10) || 0) + d);
+    // Choix de présence
+    document.querySelectorAll(".p-pill").forEach(button => button.addEventListener("click", () => {
+      currentPresence = button.dataset.val;
+      document.querySelectorAll(".p-pill").forEach(pill => {
+        const selected = pill === button;
+        pill.classList.toggle("selected",selected);
+        pill.setAttribute("aria-pressed",String(selected));
+      });
+      $("gearCard").classList.toggle("hidden", currentPresence === "Ne vient pas");
+    }));
+
+    function step(id, delta) {
+      const input = $(id); if (!input) return;
+      const max = Number(input.max) || 20;
+      input.value = Math.min(max,Math.max(0,(parseInt(input.value,10)||0)+delta));
+      input.dispatchEvent(new Event("change",{bubbles:true}));
     }
-
-    function stepStock(id, d) {
-      step(id, d);
+    function stepStock(id, delta) {
+      const input = $(id); if (!input) return;
+      const max = Number(input.max) || 99;
+      input.value = Math.min(max,Math.max(0,(parseInt(input.value,10)||0)+delta));
       renderAdmin();
     }
-
-    // Nettoyage texte (supprime toute balise HTML ou code accidentel dans les notes)
-    function sanitizeText(raw) {
-      if (!raw) return "";
-      const div = document.createElement("div");
-      div.textContent = String(raw);
-      return div.innerHTML.replace(/<[^>]*>?/gm, "").trim();
-    }
+    ["bagsIn","mattressIn","stockBags","stockMat"].forEach(id => $(id).addEventListener("change", () => {
+      const input = $(id); const max = Number(input.max) || 99;
+      input.value = Math.min(max,Math.max(0,parseInt(input.value,10)||0));
+      if (id.startsWith("stock")) renderAdmin();
+    }));
 
     function cleanDateStr(raw) {
       if (!raw) return "";
-      const s = String(raw).trim();
-      if (/^\d{2}\/\d{2}\/\d{4}/.test(s)) return s;
-      const d = new Date(s);
-      if (!isNaN(d.getTime())) {
-        return d.toLocaleDateString("fr-FR", { day: "2-digit", month: "2-digit" }) + " " +
-               d.toLocaleTimeString("fr-FR", { hour: "2-digit", minute: "2-digit" });
-      }
-      return s.slice(0, 16);
+      const value = String(raw).trim();
+      if (/^\d{2}\/\d{2}\/\d{4}/.test(value)) return value;
+      const date = new Date(value);
+      if (!Number.isNaN(date.getTime())) return date.toLocaleDateString("fr-FR",{day:"2-digit",month:"2-digit"}) + " " + date.toLocaleTimeString("fr-FR",{hour:"2-digit",minute:"2-digit"});
+      return value.slice(0,16);
     }
 
+    // GET Google Apps Script — contrat backend inchangé.
     async function loadSheet() {
-      const banner = document.getElementById("syncBanner");
-      banner.className = "banner info";
-      banner.textContent = "⏳ Synchro...";
+      showBanner("⏳ Synchronisation avec la liste des invités…","info");
+      $("syncBtn").disabled = true;
       try {
-        const res = await fetch(APPS_SCRIPT_URL);
-        const json = await res.json();
+        const response = await fetch(APPS_SCRIPT_URL,{method:"GET",cache:"no-store"});
+        if (!response.ok) throw new Error(`HTTP ${response.status}`);
+        const json = await response.json();
         if (json.status === "success" && Array.isArray(json.guests)) {
           guests = json.guests;
-          banner.style.display = "none";
-        }
-      } catch (e) {
-        banner.className = "banner error";
-        banner.textContent = "⚠️ Hors-ligne : liste locale active.";
-      }
-      fillSelect();
-      if (!document.getElementById("adminView").classList.contains("hidden")) renderAdmin();
+          $("syncBanner").className = "banner";
+          fillSelect();
+          if (!$("adminView").classList.contains("hidden")) renderAdmin();
+          showToast("Liste des invités actualisée.","success");
+        } else throw new Error(json.message || "Réponse inattendue du serveur.");
+      } catch (error) {
+        showBanner("⚠️ Connexion impossible. La liste locale de secours est affichée ; les réponses ne pourront pas être synchronisées tant que le serveur est inaccessible.","error");
+        fillSelect();
+        if (!$("adminView").classList.contains("hidden")) renderAdmin();
+      } finally { $("syncBtn").disabled = false; }
     }
 
     function fillSelect() {
-      const sel = document.getElementById("guestSelect");
-      const prev = sel.value;
-      sel.innerHTML = '<option value="">-- Choisis ton prénom --</option>';
-      guests.forEach(g => {
-        const o = document.createElement("option");
-        o.value = g.name;
-        o.textContent = g.presence ? `${g.name} • ${g.presence}` : g.name;
-        sel.appendChild(o);
+      const select = $("guestSelect"), previous = select.value;
+      select.replaceChildren(new Option("-- Choisis ton prénom --",""));
+      guests.forEach(guest => {
+        const option = new Option(guest.presence ? `${guest.name} • ${guest.presence}` : guest.name,guest.name);
+        select.add(option);
       });
-      if (prev) { sel.value = prev; selectGuest(prev); }
+      if (previous && guests.some(guest => guest.name === previous)) { select.value = previous; selectGuest(previous); }
     }
-
-    document.getElementById("guestSelect").onchange = e => selectGuest(e.target.value);
+    $("guestSelect").addEventListener("change", event => selectGuest(event.target.value));
 
     function selectGuest(name) {
-      const body = document.getElementById("formBody");
-      const msg = document.getElementById("existingMsg");
-      if (!name) { body.classList.add("hidden"); msg.classList.add("hidden"); return; }
-
-      const g = guests.find(x => x.name === name);
+      const body = $("formBody"), message = $("existingMsg");
+      if (!name) { body.classList.add("hidden"); message.classList.add("hidden"); currentPresence = ""; return; }
+      const guest = guests.find(item => item.name === name);
       body.classList.remove("hidden");
-      currentPresence = g?.presence || "";
-      document.querySelectorAll(".p-pill").forEach(p => p.classList.toggle("selected", p.dataset.val === currentPresence));
-      document.getElementById("bagsIn").value = g?.sleepingBags || 0;
-      document.getElementById("mattressIn").value = g?.mattresses || 0;
-      document.getElementById("notesIn").value = g?.notes || "";
-
-      if (g && (g.presence || g.lastUpdate)) {
-        msg.classList.remove("hidden");
-        msg.textContent = `✏️ Déjà répondu${g.lastUpdate ? " (" + cleanDateStr(g.lastUpdate) + ")" : ""} — modifiable.`;
-      } else {
-        msg.classList.add("hidden");
-      }
+      currentPresence = guest?.presence || "";
+      document.querySelectorAll(".p-pill").forEach(pill => {
+        const selected = pill.dataset.val === currentPresence;
+        pill.classList.toggle("selected",selected); pill.setAttribute("aria-pressed",String(selected));
+      });
+      $("bagsIn").value = Math.max(0,Number(guest?.sleepingBags)||0);
+      $("mattressIn").value = Math.max(0,Number(guest?.mattresses)||0);
+      $("notesIn").value = guest?.notes || "";
+      $("gearCard").classList.toggle("hidden",currentPresence === "Ne vient pas");
+      if (guest && (guest.presence || guest.lastUpdate)) {
+        message.classList.remove("hidden");
+        message.textContent = `✏️ Tu as déjà répondu${guest.lastUpdate ? " le " + cleanDateStr(guest.lastUpdate) : ""}. Tu peux modifier ta réponse.`;
+      } else message.classList.add("hidden");
     }
 
-    document.getElementById("saveBtn").onclick = async () => {
-      const name = document.getElementById("guestSelect").value;
-      const banner = document.getElementById("syncBanner");
-      const btn = document.getElementById("saveBtn");
-
-      if (!name) return alert("Choisis ton prénom !");
-      if (!currentPresence) return alert("Indique ta présence !");
-
+    // POST Google Apps Script — noms et structure des propriétés JSON conservés.
+    $("saveBtn").addEventListener("click", async () => {
+      const name = $("guestSelect").value, button = $("saveBtn");
+      if (!name) { showToast("Choisis d'abord ton prénom !","error"); $("guestSelect").focus(); return; }
+      if (!currentPresence) { showToast("Indique si tu viens ou non.","error"); document.querySelector(".p-pill").focus(); return; }
       const payload = {
         name,
         presence: currentPresence,
-        sleepingBags: Math.max(0, parseInt(document.getElementById("bagsIn").value, 10) || 0),
-        mattresses: Math.max(0, parseInt(document.getElementById("mattressIn").value, 10) || 0),
-        notes: document.getElementById("notesIn").value.trim()
+        sleepingBags: Math.max(0,parseInt($("bagsIn").value,10)||0),
+        mattresses: Math.max(0,parseInt($("mattressIn").value,10)||0),
+        notes: $("notesIn").value.trim()
       };
-
-      btn.disabled = true;
-      btn.textContent = "Envoi...";
-
+      button.disabled = true; button.textContent = "Envoi en cours…";
       try {
-        const res = await fetch(APPS_SCRIPT_URL, {
-          method: "POST",
-          headers: { "Content-Type": "text/plain;charset=utf-8" },
-          body: JSON.stringify(payload)
+        const response = await fetch(APPS_SCRIPT_URL,{
+          method:"POST",
+          headers:{"Content-Type":"text/plain;charset=utf-8"},
+          body:JSON.stringify(payload)
         });
-        const json = await res.json();
+        if (!response.ok) throw new Error(`HTTP ${response.status}`);
+        const json = await response.json();
         if (json.status === "success") {
-          const idx = guests.findIndex(x => x.name === name);
-          if (idx !== -1) guests[idx] = { ...guests[idx], ...payload, lastUpdate: json.lastUpdate || new Date().toISOString() };
-          banner.className = "banner success";
-          banner.textContent = `✅ Enregistré pour ${name} !`;
+          const index = guests.findIndex(item => item.name === name);
+          if (index !== -1) guests[index] = {...guests[index],...payload,lastUpdate:json.lastUpdate || new Date().toISOString()};
+          $("syncBanner").className = "banner";
           fillSelect();
-          window.scrollTo({ top: 0, behavior: "smooth" });
-        } else throw new Error(json.message);
-      } catch (err) {
-        banner.className = "banner error";
-        banner.textContent = "❌ Erreur : " + err.message;
-      } finally {
-        btn.disabled = false;
-        btn.textContent = "Valider ma réponse";
-      }
-    };
-
-    document.querySelectorAll(".f-tab").forEach(tab => {
-      tab.onclick = () => {
-        document.querySelectorAll(".f-tab").forEach(t => t.classList.remove("active"));
-        tab.classList.add("active");
-        currentFilter = tab.dataset.f;
-        renderAdmin();
-      };
+          showToast(`Réponse enregistrée pour ${name} ! 🎉`,"success");
+          window.scrollTo({top:0,behavior:"smooth"});
+        } else throw new Error(json.message || "Enregistrement refusé par le serveur.");
+      } catch (error) {
+        showBanner("❌ La réponse n'a pas pu être enregistrée : " + error.message,"error");
+        showToast("Échec de l'enregistrement. Réessaie.","error");
+      } finally { button.disabled = false; button.textContent = "C'est parti ! 🚀"; }
     });
 
+    document.querySelectorAll(".f-tab").forEach(tab => tab.addEventListener("click", () => {
+      currentFilter = tab.dataset.f;
+      document.querySelectorAll(".f-tab").forEach(item => { const active = item === tab; item.classList.toggle("active",active); item.setAttribute("aria-pressed",String(active)); });
+      renderAdmin();
+    }));
+
     function renderAdmin() {
-      let present = 0, sleep = 0, bags = 0, mat = 0;
-      guests.forEach(g => {
-        if (g.presence === "Dort sur place") { present++; sleep++; }
-        else if (g.presence === "Soirée uniquement") { present++; }
-        bags += Number(g.sleepingBags) || 0;
-        mat += Number(g.mattresses) || 0;
+      let present=0,sleep=0,bags=0,mattresses=0;
+      guests.forEach(guest => {
+        if (guest.presence === "Dort sur place") { present++; sleep++; }
+        else if (guest.presence === "Soirée uniquement") present++;
+        bags += Number(guest.sleepingBags)||0; mattresses += Number(guest.mattresses)||0;
       });
+      $("kPresent").textContent=present; $("kSleep").textContent=sleep; $("kBags").textContent=bags; $("kMat").textContent=mattresses;
+      const totalBags=bags+(parseInt($("stockBags").value,10)||0), totalMattresses=mattresses+(parseInt($("stockMat").value,10)||0);
+      const missingBags=Math.max(0,sleep-totalBags), missingMattresses=Math.max(0,sleep-totalMattresses), alert=$("dodoAlert");
+      if (sleep===0) { alert.className="alert-box ok"; alert.textContent="🛏️ Aucun dormeur confirmé pour le moment."; }
+      else if (missingBags===0 && missingMattresses===0) { alert.className="alert-box ok"; alert.textContent=`✅ Matériel OK pour ${sleep} dormeur(s) : ${totalBags} sac(s) et ${totalMattresses} place(s) matelas.`; }
+      else { const missing=[]; if(missingBags>0)missing.push(`${missingBags} sac(s)`); if(missingMattresses>0)missing.push(`${missingMattresses} place(s) matelas`); alert.className="alert-box warn"; alert.textContent=`⚠️ ${sleep} dormeur(s) — disponible : ${totalBags} sac(s), ${totalMattresses} place(s) matelas. À trouver : ${missing.join(" + ")}.`; }
 
-      document.getElementById("kPresent").textContent = present;
-      document.getElementById("kSleep").textContent = sleep;
-      document.getElementById("kBags").textContent = bags;
-      document.getElementById("kMat").textContent = mat;
-
-      const sBags = parseInt(document.getElementById("stockBags").value, 10) || 0;
-      const sMat = parseInt(document.getElementById("stockMat").value, 10) || 0;
-      const totalBags = bags + sBags;
-      const totalMat = mat + sMat;
-      const missBags = Math.max(0, sleep - totalBags);
-      const missMat = Math.max(0, sleep - totalMat);
-
-      const alertEl = document.getElementById("dodoAlert");
-      if (sleep === 0) {
-        alertEl.className = "alert-box ok";
-        alertEl.textContent = "🛏️ Aucun dormeur confirmé.";
-      } else if (missBags === 0 && missMat === 0) {
-        alertEl.className = "alert-box ok";
-        alertEl.textContent = `✅ OK pour ${sleep} dormeur(s) : ${totalBags} sac(s) et ${totalMat} place(s) matelas.`;
-      } else {
-        alertEl.className = "alert-box warn";
-        const m = [];
-        if (missBags > 0) m.push(`${missBags} sac(s)`);
-        if (missMat > 0) m.push(`${missMat} place(s) matelas`);
-        alertEl.textContent = `⚠️ ${sleep} dormeur(s) (dispo : ${totalBags} sacs, ${totalMat} pl. matelas) — manque : ${m.join(" + ")}.`;
-      }
-
-      const listEl = document.getElementById("adminList");
-      listEl.innerHTML = "";
-      const filtered = guests.filter(g => {
-        if (currentFilter === "ALL") return true;
-        if (currentFilter === "WAIT") return !g.presence;
-        return g.presence === currentFilter;
-      });
-
-      filtered.forEach(g => {
-        let bCls = "b-wait", bTxt = "En attente";
-        if (g.presence === "Dort sur place") { bCls = "b-sleep"; bTxt = "🛏️ Dodo"; }
-        else if (g.presence === "Soirée uniquement") { bCls = "b-party"; bTxt = "🎉 Soirée"; }
-        else if (g.presence === "Ne vient pas") { bCls = "b-no"; bTxt = "❌ Absent"; }
-
-        const safeNote = sanitizeText(g.notes);
-        const card = document.createElement("div");
-        card.className = "g-item";
-        card.innerHTML = `
-          <div class="g-top">
-            <span class="g-name">${sanitizeText(g.name)}</span>
-            <div class="g-badges">
-              <span class="badge ${bCls}">${bTxt}</span>
-              <span class="badge b-gear">🎒 ${g.sleepingBags || 0}</span>
-              <span class="badge b-gear">🛏️ ${g.mattresses || 0} pl.</span>
-              <button class="edit-mini" onclick="editGuest('${g.name.replace(/'/g, "\'")}')">✏️</button>
-            </div>
-          </div>
-          ${(safeNote || g.lastUpdate) ? `
-          <div class="g-meta">
-            <span class="g-note">${safeNote}</span>
-            <span class="g-date">${cleanDateStr(g.lastUpdate)}</span>
-          </div>` : ""}
-        `;
-        listEl.appendChild(card);
+      const list=$("adminList"); list.replaceChildren();
+      const filtered=guests.filter(guest => currentFilter==="ALL" ? true : currentFilter==="WAIT" ? !guest.presence : guest.presence===currentFilter);
+      if (!filtered.length) { const empty=document.createElement("div"); empty.className="empty-state"; empty.textContent="Aucun invité dans cette catégorie."; list.appendChild(empty); return; }
+      filtered.forEach(guest => {
+        let badgeClass="b-wait",badgeText="⏳ En attente";
+        if(guest.presence==="Dort sur place"){badgeClass="b-sleep";badgeText="🛏️ Dodo";}
+        else if(guest.presence==="Soirée uniquement"){badgeClass="b-party";badgeText="🎉 Soirée";}
+        else if(guest.presence==="Ne vient pas"){badgeClass="b-no";badgeText="❌ Absent";}
+        const card=document.createElement("article"); card.className="g-item";
+        const top=document.createElement("div"); top.className="g-top";
+        const name=document.createElement("span"); name.className="g-name"; name.textContent=guest.name || "Invité sans nom"; top.appendChild(name);
+        const badges=document.createElement("div"); badges.className="g-badges";
+        const status=document.createElement("span"); status.className=`badge ${badgeClass}`; status.textContent=badgeText; badges.appendChild(status);
+        const bagBadge=document.createElement("span"); bagBadge.className="badge b-gear"; bagBadge.textContent=`🎒 ${Number(guest.sleepingBags)||0}`; badges.appendChild(bagBadge);
+        const mattressBadge=document.createElement("span"); mattressBadge.className="badge b-gear"; mattressBadge.textContent=`🛏️ ${Number(guest.mattresses)||0} pl.`; badges.appendChild(mattressBadge);
+        const edit=document.createElement("button"); edit.type="button"; edit.className="edit-mini"; edit.textContent="✏️"; edit.setAttribute("aria-label",`Modifier la réponse de ${guest.name}`); edit.addEventListener("click",()=>editGuest(guest.name)); badges.appendChild(edit);
+        top.appendChild(badges); card.appendChild(top);
+        if ((guest.notes && String(guest.notes).trim()) || guest.lastUpdate) {
+          const meta=document.createElement("div"); meta.className="g-meta";
+          if(guest.notes){const note=document.createElement("span");note.className="g-note";note.textContent=guest.notes;meta.appendChild(note);}
+          if(guest.lastUpdate){const date=document.createElement("span");date.className="g-date";date.textContent=cleanDateStr(guest.lastUpdate);meta.appendChild(date);}
+          card.appendChild(meta);
+        }
+        list.appendChild(card);
       });
     }
 
     function editGuest(name) {
-      document.getElementById("toggleAdminBtn").click();
-      const sel = document.getElementById("guestSelect");
-      sel.value = name;
-      selectGuest(name);
-      window.scrollTo({ top: 0, behavior: "smooth" });
+      $("toggleAdminBtn").click();
+      $("guestSelect").value=name; selectGuest(name);
+      window.scrollTo({top:0,behavior:"smooth"});
     }
 
+    // Initialisation
     loadSheet();
   </script>
 </body>
