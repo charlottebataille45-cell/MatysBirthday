@@ -1,1 +1,1077 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>16 ANS DE MATYS — Warning Teen Spirit Unleashed</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-dark: #0e0e11;
+      --bg-card: #18181d;
+      --bg-input: #23232a;
+      --yellow: #FFD600;
+      --yellow-hover: #ffe033;
+      --red: #EF4444;
+      --green: #10B981;
+      --blue: #3B82F6;
+      --text-main: #F4F4F5;
+      --text-muted: #A1A1AA;
+      --border: #2E2E38;
+    }
 
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: var(--bg-dark);
+      color: var(--text-main);
+      min-height: 100vh;
+      background-image: 
+        radial-gradient(circle at 15% 10%, rgba(255, 214, 0, 0.08) 0%, transparent 40%),
+        radial-gradient(circle at 85% 90%, rgba(239, 68, 68, 0.08) 0%, transparent 40%);
+      padding-bottom: 40px;
+    }
+
+    /* Ruban chantier haut & bas */
+    .hazard-tape {
+      height: 14px;
+      width: 100%;
+      background: repeating-linear-gradient(
+        -45deg,
+        var(--yellow),
+        var(--yellow) 14px,
+        #111 14px,
+        #111 28px
+      );
+      border-bottom: 2px solid #000;
+    }
+
+    /* Bouton discret Organisateur (Matys) */
+    .admin-trigger {
+      position: fixed;
+      top: 22px;
+      right: 14px;
+      z-index: 50;
+      background: rgba(24, 24, 29, 0.75);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      backdrop-filter: blur(6px);
+      transition: all 0.2s;
+      font-size: 14px;
+    }
+    .admin-trigger:hover, .admin-trigger.active {
+      color: var(--yellow);
+      border-color: var(--yellow);
+      background: #1f1f26;
+    }
+
+    .container {
+      max-width: 520px;
+      margin: 0 auto;
+      padding: 20px 16px;
+    }
+
+    .container.admin-wide {
+      max-width: 960px;
+    }
+
+    /* Header Road Sign */
+    .hero {
+      text-align: center;
+      margin-bottom: 22px;
+      position: relative;
+    }
+
+    .speed-sign {
+      width: 78px;
+      height: 78px;
+      border-radius: 50%;
+      background: #fff;
+      border: 8px solid var(--red);
+      color: #111;
+      font-family: 'Anton', sans-serif;
+      font-size: 38px;
+      line-height: 62px;
+      margin: 0 auto 10px;
+      box-shadow: 0 6px 20px rgba(239, 68, 68, 0.35);
+      letter-spacing: -1px;
+    }
+
+    .warning-badge {
+      display: inline-block;
+      background: var(--red);
+      color: #fff;
+      font-family: 'Anton', sans-serif;
+      letter-spacing: 1.5px;
+      font-size: 13px;
+      padding: 4px 12px;
+      border-radius: 4px;
+      margin-bottom: 6px;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      font-family: 'Anton', sans-serif;
+      font-size: 34px;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      line-height: 1.1;
+      color: var(--yellow);
+      text-shadow: 0 2px 10px rgba(255, 214, 0, 0.2);
+    }
+
+    .subtitle {
+      color: var(--text-muted);
+      font-size: 14px;
+      margin-top: 6px;
+    }
+
+    /* Bouton Infos Invitation */
+    .info-btn {
+      margin-top: 14px;
+      background: rgba(255, 214, 0, 0.12);
+      border: 1.5px solid var(--yellow);
+      color: var(--yellow);
+      padding: 9px 16px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 13px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      transition: transform 0.15s, background 0.15s;
+    }
+    .info-btn:hover {
+      background: rgba(255, 214, 0, 0.22);
+      transform: translateY(-1px);
+    }
+
+    /* Cartes */
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px;
+      margin-bottom: 16px;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.35);
+    }
+
+    .card-title {
+      font-family: 'Anton', sans-serif;
+      font-size: 18px;
+      letter-spacing: 0.8px;
+      color: var(--yellow);
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      text-transform: uppercase;
+    }
+
+    label.field-label {
+      display: block;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text-main);
+      margin-bottom: 8px;
+    }
+
+    .field-hint {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-top: -4px;
+      margin-bottom: 10px;
+      display: block;
+    }
+
+    select, input[type="text"], input[type="number"], textarea {
+      width: 100%;
+      background: var(--bg-input);
+      border: 1.5px solid var(--border);
+      color: var(--text-main);
+      border-radius: 12px;
+      padding: 13px 14px;
+      font-size: 15px;
+      font-family: 'Inter', sans-serif;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    select:focus, input:focus, textarea:focus {
+      border-color: var(--yellow);
+    }
+
+    /* Boutons choix présence */
+    .presence-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+
+    .presence-option {
+      background: var(--bg-input);
+      border: 2px solid var(--border);
+      border-radius: 12px;
+      padding: 13px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .presence-option.selected[data-val="Dort sur place"] {
+      border-color: var(--green);
+      background: rgba(16, 185, 129, 0.14);
+    }
+    .presence-option.selected[data-val="Soirée uniquement"] {
+      border-color: var(--yellow);
+      background: rgba(255, 214, 0, 0.14);
+    }
+    .presence-option.selected[data-val="Ne vient pas"] {
+      border-color: var(--red);
+      background: rgba(239, 68, 68, 0.14);
+    }
+
+    .presence-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      font-size: 15px;
+    }
+
+    .presence-check {
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      border: 2px solid var(--text-muted);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+    }
+    .presence-option.selected .presence-check {
+      border-color: currentColor;
+      background: var(--yellow);
+      color: #000;
+      font-weight: 800;
+    }
+
+    /* Compteurs quantités libres */
+    .stepper-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: var(--bg-input);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 14px;
+      margin-bottom: 12px;
+    }
+
+    .stepper-info strong {
+      display: block;
+      font-size: 15px;
+    }
+    .stepper-info span {
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .stepper-controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .step-btn {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: #2f2f39;
+      color: var(--yellow);
+      font-size: 20px;
+      font-weight: 800;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .step-btn:active {
+      transform: scale(0.94);
+    }
+
+    .step-input {
+      width: 56px !important;
+      text-align: center;
+      padding: 8px 4px !important;
+      font-weight: 800;
+      font-size: 16px !important;
+      background: #141418 !important;
+    }
+
+    /* Bouton principal */
+    .submit-btn {
+      width: 100%;
+      background: var(--yellow);
+      color: #000;
+      border: none;
+      border-radius: 14px;
+      padding: 16px;
+      font-family: 'Anton', sans-serif;
+      font-size: 19px;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      cursor: pointer;
+      box-shadow: 0 6px 20px rgba(255, 214, 0, 0.3);
+      transition: all 0.2s;
+      margin-top: 6px;
+    }
+    .submit-btn:hover {
+      background: var(--yellow-hover);
+      transform: translateY(-1px);
+    }
+    .submit-btn:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    .status-banner {
+      padding: 12px 14px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 14px;
+      display: none;
+      align-items: center;
+      gap: 8px;
+    }
+    .status-banner.info {
+      display: flex;
+      background: rgba(59, 130, 246, 0.15);
+      border: 1px solid var(--blue);
+      color: #93c5fd;
+    }
+    .status-banner.success {
+      display: flex;
+      background: rgba(16, 185, 129, 0.15);
+      border: 1px solid var(--green);
+      color: #6ee7b7;
+    }
+    .status-banner.error {
+      display: flex;
+      background: rgba(239, 68, 68, 0.15);
+      border: 1px solid var(--red);
+      color: #fca5a5;
+    }
+
+    .last-maj-tag {
+      font-size: 12px;
+      color: var(--green);
+      background: rgba(16, 185, 129, 0.12);
+      padding: 6px 10px;
+      border-radius: 8px;
+      margin-top: 8px;
+      display: inline-block;
+    }
+
+    /* MODALE INFOS INVITATION */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.82);
+      backdrop-filter: blur(4px);
+      z-index: 100;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .modal-backdrop.open {
+      display: flex;
+    }
+    .modal-box {
+      background: var(--bg-card);
+      border: 2px solid var(--yellow);
+      border-radius: 18px;
+      max-width: 440px;
+      width: 100%;
+      padding: 22px;
+      position: relative;
+      box-shadow: 0 20px 50px rgba(0,0,0,0.7);
+    }
+    .modal-close {
+      position: absolute;
+      top: 14px;
+      right: 14px;
+      background: var(--bg-input);
+      border: 1px solid var(--border);
+      color: var(--text-main);
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      cursor: pointer;
+      font-weight: 800;
+    }
+    .info-item {
+      background: var(--bg-input);
+      border-radius: 12px;
+      padding: 12px 14px;
+      margin-bottom: 10px;
+      border-left: 4px solid var(--yellow);
+    }
+    .info-item small {
+      display: block;
+      color: var(--text-muted);
+      font-size: 11px;
+      text-transform: uppercase;
+      font-weight: 700;
+      margin-bottom: 2px;
+    }
+    .info-item p {
+      font-size: 15px;
+      font-weight: 600;
+    }
+    .info-item a {
+      color: var(--yellow);
+      text-decoration: none;
+    }
+
+    /* VUE ORGANISATEUR (MATYS) */
+    .hidden {
+      display: none !important;
+    }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .kpi-card {
+      background: var(--bg-input);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      text-align: center;
+    }
+    .kpi-val {
+      font-family: 'Anton', sans-serif;
+      font-size: 28px;
+      color: var(--yellow);
+    }
+    .kpi-lbl {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .stock-box {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      background: rgba(255, 214, 0, 0.06);
+      border: 1px dashed var(--yellow);
+      border-radius: 12px;
+      padding: 14px;
+      margin-bottom: 16px;
+    }
+
+    .alert-dodo {
+      padding: 12px 14px;
+      border-radius: 12px;
+      font-size: 14px;
+      font-weight: 700;
+      margin-bottom: 16px;
+    }
+    .alert-dodo.ok {
+      background: rgba(16, 185, 129, 0.15);
+      border: 1px solid var(--green);
+      color: #6ee7b7;
+    }
+    .alert-dodo.warn {
+      background: rgba(239, 68, 68, 0.15);
+      border: 1px solid var(--red);
+      color: #fca5a5;
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+    }
+    th {
+      background: #23232c;
+      color: var(--yellow);
+      text-align: left;
+      padding: 10px 12px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    td {
+      padding: 10px 12px;
+      border-top: 1px solid var(--border);
+      vertical-align: middle;
+    }
+    tr:hover td {
+      background: rgba(255, 255, 255, 0.02);
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 3px 8px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    .b-sleep { background: rgba(16,185,129,0.2); color: #6ee7b7; }
+    .b-party { background: rgba(255,214,0,0.2); color: var(--yellow); }
+    .b-no { background: rgba(239,68,68,0.2); color: #fca5a5; }
+    .b-wait { background: rgba(161,161,170,0.2); color: #d4d4d8; }
+
+    .edit-row-btn {
+      background: var(--bg-input);
+      border: 1px solid var(--border);
+      color: var(--text-main);
+      padding: 5px 9px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 12px;
+    }
+    .edit-row-btn:hover {
+      border-color: var(--yellow);
+      color: var(--yellow);
+    }
+  </style>
+</head>
+<body>
+
+  <div class="hazard-tape"></div>
+
+  <!-- Bouton discret réservé à Matys -->
+  <button class="admin-trigger" id="toggleAdminBtn" title="Espace Organisateur (Matys)">⚙️</button>
+
+  <div class="container" id="mainContainer">
+    <!-- HEADER -->
+    <div class="hero">
+      <div class="speed-sign">16</div>
+      <div class="warning-badge">⚠️ Teen Spirit Unleashed</div>
+      <h1>Anniv de Matys</h1>
+      <p class="subtitle">Confirme ta présence et dis-nous ce que tu peux apporter (ou prêter) pour le dodo !</p>
+      <button class="info-btn" id="openInfoModalBtn">📍 Infos pratiques & Adresse</button>
+    </div>
+
+    <!-- ==================== VUE INVITÉ ==================== -->
+    <div id="guestView">
+      <div id="syncStatus" class="status-banner info">⏳ Chargement de la liste des invités...</div>
+
+      <!-- 1. IDENTITÉ -->
+      <div class="card">
+        <div class="card-title">1. Qui es-tu ?</div>
+        <label class="field-label" for="guestSelect">Sélectionne ton prénom dans la liste</label>
+        <select id="guestSelect">
+          <option value="">-- Chargement... --</option>
+        </select>
+        <div id="existingNotice" class="last-maj-tag hidden"></div>
+      </div>
+
+      <!-- FORMULAIRE COMPLET (DÉBLOQUÉ DÈS QU'UN PRÉNOM EST CHOISI) -->
+      <div id="formSections" class="hidden">
+        
+        <!-- 2. PRÉSENCE -->
+        <div class="card">
+          <div class="card-title">2. Ta présence</div>
+          <div class="presence-grid" id="presenceGrid">
+            <div class="presence-option" data-val="Dort sur place">
+              <div class="presence-left"><span>🛏️</span> Je viens et je dors sur place</div>
+              <div class="presence-check">✓</div>
+            </div>
+            <div class="presence-option" data-val="Soirée uniquement">
+              <div class="presence-left"><span>🎉</span> Je viens uniquement pour la soirée</div>
+              <div class="presence-check">✓</div>
+            </div>
+            <div class="presence-option" data-val="Ne vient pas">
+              <div class="presence-left"><span>❌</span> Je ne peux pas venir</div>
+              <div class="presence-check">✓</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3. LOGISTIQUE DODO / PRÊT DE MATÉRIEL -->
+        <div class="card">
+          <div class="card-title">3. Logistique Dodo & Prêt de matos</div>
+          <span class="field-hint">Même si tu ne dors pas sur place ou ne viens pas, tu peux indiquer si tu prêtes du matériel !</span>
+
+          <div class="stepper-row">
+            <div class="stepper-info">
+              <strong>🎒 Sac(s) de couchage</strong>
+              <span>Nombre total que tu apportes / prêtes</span>
+            </div>
+            <div class="stepper-controls">
+              <button type="button" class="step-btn" onclick="adjustQty('sleepingBagsInput', -1)">−</button>
+              <input type="number" id="sleepingBagsInput" class="step-input" min="0" max="20" value="0" />
+              <button type="button" class="step-btn" onclick="adjustQty('sleepingBagsInput', 1)">+</button>
+            </div>
+          </div>
+
+          <div class="stepper-row" style="margin-bottom: 0;">
+            <div class="stepper-info">
+              <strong> Airbed / Matelas gonflable(s)</strong>
+              <span>Nombre de places (ex: 1 matelas 2 places = 2)</span>
+            </div>
+            <div class="stepper-controls">
+              <button type="button" class="step-btn" onclick="adjustQty('mattressesInput', -1)">−</button>
+              <input type="number" id="mattressesInput" class="step-input" min="0" max="20" value="0" />
+              <button type="button" class="step-btn" onclick="adjustQty('mattressesInput', 1)">+</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- 4. INFOS AUTRES -->
+        <div class="card">
+          <div class="card-title">4. Infos autres</div>
+          <label class="field-label" for="notesInput">Allergies, régime alimentaire, heure d'arrivée, message...</label>
+          <textarea id="notesInput" rows="3" placeholder="Ex : Allergique aux arachides, j'arrive vers 20h, je prête un matelas 2 places avec gonfleur..."></textarea>
+        </div>
+
+        <button class="submit-btn" id="submitBtn">Enregistrer ma réponse</button>
+      </div>
+    </div>
+
+    <!-- ==================== VUE ORGANISATEUR (MATYS) ==================== -->
+    <div id="adminView" class="hidden">
+      <div class="card">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px; flex-wrap:wrap; gap:8px;">
+          <div class="card-title" style="margin:0;">📊 Pilotage Orga — 16 ans Matys</div>
+          <button class="info-btn" style="margin:0;" onclick="loadGuestsFromSheet()">🔄 Actualiser Sheet</button>
+        </div>
+
+        <!-- KPIs -->
+        <div class="kpi-grid">
+          <div class="kpi-card">
+            <div class="kpi-val" id="kpiTotalPresent">0</div>
+            <div class="kpi-lbl">Présents (Soirée + Dodo)</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-val" id="kpiSleepers" style="color:var(--green);">0</div>
+            <div class="kpi-lbl">Dorment sur place</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-val" id="kpiBags">0</div>
+            <div class="kpi-lbl">Sacs apportés</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-val" id="kpiMattresses">0</div>
+            <div class="kpi-lbl">Places matelas apportées</div>
+          </div>
+        </div>
+
+        <!-- Stock maison Matys -->
+        <div class="stock-box">
+          <div>
+            <label class="field-label" style="font-size:12px;">🏠 Stock maison : Sacs dispo</label>
+            <input type="number" id="homeBagsStock" min="0" value="2" onchange="renderAdminDashboard()" />
+          </div>
+          <div>
+            <label class="field-label" style="font-size:12px;">🏠 Stock maison : Places matelas/lits</label>
+            <input type="number" id="homeMattressStock" min="0" value="4" onchange="renderAdminDashboard()" />
+          </div>
+        </div>
+
+        <!-- Alerte calcul manque dodo -->
+        <div id="dodoSummaryAlert" class="alert-dodo ok">Calcul en cours...</div>
+
+        <!-- Tableau complet -->
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Nom / Prénom</th>
+                <th>Présence</th>
+                <th>Sacs</th>
+                <th>Matelas (pl.)</th>
+                <th>Infos Autres</th>
+                <th>Dernière MAJ</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody id="adminTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODALE INFOS INVITATION ==================== -->
+  <div class="modal-backdrop" id="infoModal">
+    <div class="modal-box">
+      <button class="modal-close" id="closeInfoModalBtn">✕</button>
+      <div class="card-title" style="font-size:22px;">🎟️ Infos Invitation</div>
+      
+      <div class="info-item">
+        <small>📅 Date & Heure</small>
+        <p id="modalDate">Samedi XX Janvier 2027 à partir de 19h00</p>
+      </div>
+
+      <div class="info-item">
+        <small>📍 Adresse de la soirée</small>
+        <p id="modalAddress">À compléter (Ingré, 45140)</p>
+      </div>
+
+      <div class="info-item">
+        <small>📞 Contact en cas de problème / retard</small>
+        <p><a id="modalPhone" href="tel:+33600000000">06 00 00 00 00 (Charlotte)</a></p>
+      </div>
+
+      <div class="info-item" style="margin-bottom:0;">
+        <small>🎒 À prévoir si tu dors sur place</small>
+        <p style="font-size:13px; font-weight:400; color:var(--text-muted);">
+          Pense à indiquer dans le formulaire si tu ramènes ton sac de couchage ou un matelas gonflable pour qu'on s'organise !
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // ⚙️ CONFIGURATION À PERSONNALISER PAR CHARLOTTE
+    // =========================================================================
+    const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbx35KpeQf56iYgI-XA9Ok29vh6xLLI74gb42okgi23PVNZCBdHdyQd2ZN3rACfDXbVB/exec";
+    const PARTY_DATE      = "Samedi 9 Janvier 2027 à partir de 19h00";
+    const PARTY_ADDRESS   = "Ton adresse complète à Ingré (45140)";
+    const CONTACT_PHONE   = "06 XX XX XX XX (Charlotte)";
+    const ADMIN_PIN       = "1616"; // Petit code optionnel pour éviter les clics accidentels
+    // =========================================================================
+
+    // Liste de secours affichée instantanément avant même le retour réseau
+    const FALLBACK_GUESTS = [
+      "Alix","Andreas","Clément","Eliott","Enzo","Esteban","Florian","Gabin",
+      "Gabriel","Gael","Isis","Laly","Léa","Léo","moi","Moumouss","Nino",
+      "Nolan","Norah","Robin","Thibault","Timothé","Yohan","Zyad"
+    ].map(name => ({ name, presence: "", sleepingBags: 0, mattresses: 0, notes: "", lastUpdate: "" }));
+
+    let guestsData = [...FALLBACK_GUESTS];
+    let selectedPresence = "";
+    let isAdminUnlocked = false;
+
+    // Initialisation infos modale
+    document.getElementById("modalDate").textContent = PARTY_DATE;
+    document.getElementById("modalAddress").textContent = PARTY_ADDRESS;
+    const phoneEl = document.getElementById("modalPhone");
+    phoneEl.textContent = CONTACT_PHONE;
+    phoneEl.href = "tel:" + CONTACT_PHONE.replace(/[^0-9+]/g, "");
+
+    // Gestion Modale Infos
+    const infoModal = document.getElementById("infoModal");
+    document.getElementById("openInfoModalBtn").onclick = () => infoModal.classList.add("open");
+    document.getElementById("closeInfoModalBtn").onclick = () => infoModal.classList.remove("open");
+    infoModal.onclick = (e) => { if (e.target === infoModal) infoModal.classList.remove("open"); };
+
+    // Gestion Bouton Discret Organisateur (Matys)
+    document.getElementById("toggleAdminBtn").onclick = () => {
+      const adminView = document.getElementById("adminView");
+      const guestView = document.getElementById("guestView");
+      const container = document.getElementById("mainContainer");
+      const btn = document.getElementById("toggleAdminBtn");
+
+      if (!adminView.classList.contains("hidden")) {
+        // Retour vue invité
+        adminView.classList.add("hidden");
+        guestView.classList.remove("hidden");
+        container.classList.remove("admin-wide");
+        btn.classList.remove("active");
+        return;
+      }
+
+      if (!isAdminUnlocked) {
+        const code = prompt("Accès Organisateur Matys (Code PIN : 1616) :");
+        if (code !== ADMIN_PIN) return;
+        isAdminUnlocked = true;
+      }
+
+      guestView.classList.add("hidden");
+      adminView.classList.remove("hidden");
+      container.classList.add("admin-wide");
+      btn.classList.add("active");
+      renderAdminDashboard();
+    };
+
+    // Sélection de présence
+    document.querySelectorAll(".presence-option").forEach(opt => {
+      opt.onclick = () => {
+        document.querySelectorAll(".presence-option").forEach(o => o.classList.remove("selected"));
+        opt.classList.add("selected");
+        selectedPresence = opt.dataset.val;
+      };
+    });
+
+    // Compteurs +/-
+    function adjustQty(inputId, delta) {
+      const el = document.getElementById(inputId);
+      const current = parseInt(el.value, 10) || 0;
+      el.value = Math.max(0, current + delta);
+    }
+
+    // Chargement depuis Google Sheets
+    async function loadGuestsFromSheet() {
+      const banner = document.getElementById("syncStatus");
+      if (!APPS_SCRIPT_URL || APPS_SCRIPT_URL.includes("COLLE_ICI")) {
+        banner.className = "status-banner info";
+        banner.textContent = "ℹ️ Mode aperçu local (colle l'URL Google Apps Script dans le code pour synchroniser).";
+        populateSelect();
+        return;
+      }
+
+      banner.className = "status-banner info";
+      banner.textContent = "⏳ Synchronisation avec la liste Google Sheets...";
+
+      try {
+        const res = await fetch(APPS_SCRIPT_URL);
+        const json = await res.json();
+        if (json.status === "success" && Array.isArray(json.guests) && json.guests.length > 0) {
+          guestsData = json.guests;
+          banner.style.display = "none";
+        } else {
+          throw new Error(json.message || "Réponse invalide");
+        }
+      } catch (err) {
+        banner.className = "status-banner error";
+        banner.textContent = "⚠️ Impossible de joindre Google Sheets pour le moment. Vérifie ta connexion.";
+      }
+
+      populateSelect();
+      if (!document.getElementById("adminView").classList.contains("hidden")) {
+        renderAdminDashboard();
+      }
+    }
+
+    // Remplissage du menu déroulant des prénoms
+    function populateSelect() {
+      const select = document.getElementById("guestSelect");
+      const currentVal = select.value;
+      select.innerHTML = '<option value="">-- Choisis ton prénom --</option>';
+
+      guestsData.forEach(g => {
+        const opt = document.createElement("option");
+        opt.value = g.name;
+        opt.textContent = g.presence ? `${g.name} (${g.presence})` : g.name;
+        select.appendChild(opt);
+      });
+
+      if (currentVal) {
+        select.value = currentVal;
+        onGuestSelected(currentVal);
+      }
+    }
+
+    // Pré-remplissage automatique pour modification par l'utilisateur
+    document.getElementById("guestSelect").onchange = (e) => {
+      onGuestSelected(e.target.value);
+    };
+
+    function onGuestSelected(name) {
+      const formSections = document.getElementById("formSections");
+      const existingNotice = document.getElementById("existingNotice");
+
+      if (!name) {
+        formSections.classList.add("hidden");
+        existingNotice.classList.add("hidden");
+        return;
+      }
+
+      const guest = guestsData.find(g => g.name === name);
+      formSections.classList.remove("hidden");
+
+      // Réinitialisation ou chargement des valeurs existantes
+      selectedPresence = guest?.presence || "";
+      document.querySelectorAll(".presence-option").forEach(o => {
+        o.classList.toggle("selected", o.dataset.val === selectedPresence);
+      });
+
+      document.getElementById("sleepingBagsInput").value = guest?.sleepingBags || 0;
+      document.getElementById("mattressesInput").value = guest?.mattresses || 0;
+      document.getElementById("notesInput").value = guest?.notes || "";
+
+      if (guest && (guest.presence || guest.lastUpdate)) {
+        existingNotice.classList.remove("hidden");
+        existingNotice.textContent = `✏️ Réponse déjà enregistrée${guest.lastUpdate ? " le " + guest.lastUpdate : ""}. Tu peux modifier tous les champs ci-dessous.`;
+      } else {
+        existingNotice.classList.add("hidden");
+      }
+    }
+
+    // Envoi des modifications vers Google Sheets
+    document.getElementById("submitBtn").onclick = async () => {
+      const name = document.getElementById("guestSelect").value;
+      const banner = document.getElementById("syncStatus");
+      const btn = document.getElementById("submitBtn");
+
+      if (!name) {
+        alert("Choisis d'abord ton prénom !");
+        return;
+      }
+      if (!selectedPresence) {
+        alert("Indique si tu viens ou pas !");
+        return;
+      }
+
+      const payload = {
+        name: name,
+        presence: selectedPresence,
+        sleepingBags: Math.max(0, parseInt(document.getElementById("sleepingBagsInput").value, 10) || 0),
+        mattresses: Math.max(0, parseInt(document.getElementById("mattressesInput").value, 10) || 0),
+        notes: document.getElementById("notesInput").value.trim()
+      };
+
+      // Mise à jour locale immédiate
+      const idx = guestsData.findIndex(g => g.name === name);
+      const nowStr = new Date().toLocaleString("fr-FR", { day:"2-digit", month:"2-digit", year:"numeric", hour:"2-digit", minute:"2-digit" });
+      if (idx !== -1) {
+        guestsData[idx] = { ...guestsData[idx], ...payload, lastUpdate: nowStr };
+      }
+
+      if (!APPS_SCRIPT_URL || APPS_SCRIPT_URL.includes("COLLE_ICI")) {
+        banner.className = "status-banner success";
+        banner.textContent = `✅ Réponse enregistrée en local pour ${name} !`;
+        populateSelect();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+        return;
+      }
+
+      btn.disabled = true;
+      btn.textContent = "Enregistrement en cours...";
+
+      try {
+        const res = await fetch(APPS_SCRIPT_URL, {
+          method: "POST",
+          headers: { "Content-Type": "text/plain;charset=utf-8" }, // Évite le preflight CORS sur Apps Script
+          body: JSON.stringify(payload)
+        });
+        const json = await res.json();
+
+        if (json.status === "success") {
+          if (idx !== -1 && json.lastUpdate) guestsData[idx].lastUpdate = json.lastUpdate;
+          banner.className = "status-banner success";
+          banner.textContent = `✅ C'est noté ${name} ! Tes infos sont à jour (tu peux revenir les modifier quand tu veux).`;
+          populateSelect();
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        } else {
+          throw new Error(json.message || "Erreur serveur");
+        }
+      } catch (err) {
+        banner.className = "status-banner error";
+        banner.textContent = "❌ Erreur lors de l'envoi : " + err.message;
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "Enregistrer ma réponse";
+      }
+    };
+
+    // Tableau de bord Organisateur (Matys)
+    function renderAdminDashboard() {
+      let presentCount = 0;
+      let sleepersCount = 0;
+      let bagsTotal = 0;
+      let mattressesTotal = 0;
+
+      const tbody = document.getElementById("adminTableBody");
+      tbody.innerHTML = "";
+
+      guestsData.forEach(g => {
+        if (g.presence === "Dort sur place") {
+          presentCount++;
+          sleepersCount++;
+        } else if (g.presence === "Soirée uniquement") {
+          presentCount++;
+        }
+
+        bagsTotal += Number(g.sleepingBags) || 0;
+        mattressesTotal += Number(g.mattresses) || 0;
+
+        let badgeClass = "b-wait";
+        let badgeText = "En attente";
+        if (g.presence === "Dort sur place") { badgeClass = "b-sleep"; badgeText = "Dort sur place"; }
+        else if (g.presence === "Soirée uniquement") { badgeClass = "b-party"; badgeText = "Soirée seule"; }
+        else if (g.presence === "Ne vient pas") { badgeClass = "b-no"; badgeText = "Absent"; }
+
+        const tr = document.createElement("tr");
+        tr.innerHTML = `
+          <td><strong>${g.name}</strong></td>
+          <td><span class="badge ${badgeClass}">${badgeText}</span></td>
+          <td>${g.sleepingBags || 0}</td>
+          <td>${g.mattresses || 0}</td>
+          <td style="max-width:200px; color:var(--text-muted);">${g.notes || "—"}</td>
+          <td style="font-size:11px; color:var(--text-muted); white-space:nowrap;">${g.lastUpdate || "—"}</td>
+          <td><button class="edit-row-btn" onclick="editFromAdmin('${g.name.replace(/'/g, "\\'")}')">Modifier</button></td>
+        `;
+        tbody.appendChild(tr);
+      });
+
+      document.getElementById("kpiTotalPresent").textContent = presentCount;
+      document.getElementById("kpiSleepers").textContent = sleepersCount;
+      document.getElementById("kpiBags").textContent = bagsTotal;
+      document.getElementById("kpiMattresses").textContent = mattressesTotal;
+
+      // Calcul des besoins couchage
+      const stockBags = parseInt(document.getElementById("homeBagsStock").value, 10) || 0;
+      const stockMattresses = parseInt(document.getElementById("homeMattressStock").value, 10) || 0;
+
+      const missingBags = Math.max(0, sleepersCount - (bagsTotal + stockBags));
+      const missingMattresses = Math.max(0, sleepersCount - (mattressesTotal + stockMattresses));
+
+      const alertBox = document.getElementById("dodoSummaryAlert");
+      if (sleepersCount === 0) {
+        alertBox.className = "alert-dodo ok";
+        alertBox.textContent = "🛏️ Aucun dormeur confirmé pour l'instant.";
+      } else if (missingBags === 0 && missingMattresses === 0) {
+        alertBox.className = "alert-dodo ok";
+        alertBox.textContent = `✅ Tout est bon pour ${sleepersCount} dormeur(s) ! Sacs dispo : ${bagsTotal + stockBags} | Places matelas dispo : ${mattressesTotal + stockMattresses}.`;
+      } else {
+        alertBox.className = "alert-dodo warn";
+        const parts = [];
+        if (missingBags > 0) parts.push(`${missingBags} sac(s) de couchage`);
+        if (missingMattresses > 0) parts.push(`${missingMattresses} place(s) de matelas`);
+        alertBox.textContent = `⚠️ Pour ${sleepersCount} dormeur(s), il manque encore : ${parts.join(" et ")}.`;
+      }
+    }
+
+    // Permet à Matys de cliquer "Modifier" sur une ligne pour basculer sur la fiche de cet invité
+    function editFromAdmin(guestName) {
+      document.getElementById("toggleAdminBtn").click();
+      const select = document.getElementById("guestSelect");
+      select.value = guestName;
+      onGuestSelected(guestName);
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    // Lancement au chargement
+    loadGuestsFromSheet();
+  </script>
+</body>
+</html>
