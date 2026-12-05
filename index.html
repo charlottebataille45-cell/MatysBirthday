@@ -2,7 +2,7 @@
 <html lang="fr">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, interactive-widget=resizes-content" />
   <title>16 ANS MATYS — Warning Teen Spirit</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -22,12 +22,13 @@
 
     * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
 
-    body {
+    html, body {
       font-family: 'Inter', sans-serif;
       background: var(--bg);
       color: var(--text);
-      min-height: 100vh;
-      padding-bottom: 28px;
+      min-height: 100dvh;
+      overflow-x: hidden;
+      padding-bottom: 24px;
     }
 
     .hazard-tape {
@@ -44,7 +45,7 @@
       width: 32px;
       height: 32px;
       border-radius: 50%;
-      background: rgba(22, 22, 28, 0.85);
+      background: rgba(22, 22, 28, 0.9);
       border: 1px solid var(--border);
       color: var(--muted);
       font-size: 13px;
@@ -70,21 +71,21 @@
       border: 1px solid var(--border);
       border-radius: 16px;
       padding: 12px 14px;
-      margin-bottom: 12px;
+      margin-bottom: 10px;
       padding-right: 42px;
     }
 
     .speed-sign {
       flex-shrink: 0;
-      width: 54px;
-      height: 54px;
+      width: 52px;
+      height: 52px;
       border-radius: 50%;
       background: #fff;
       border: 6px solid var(--red);
       color: #111;
       font-family: 'Anton', sans-serif;
-      font-size: 27px;
-      line-height: 42px;
+      font-size: 26px;
+      line-height: 40px;
       text-align: center;
       box-shadow: 0 4px 14px rgba(239, 68, 68, 0.35);
     }
@@ -93,7 +94,7 @@
     .hero-top { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
     h1 {
       font-family: 'Anton', sans-serif;
-      font-size: 22px;
+      font-size: 21px;
       color: var(--yellow);
       letter-spacing: 0.5px;
       text-transform: uppercase;
@@ -129,7 +130,7 @@
       background: var(--card);
       border: 1px solid var(--border);
       border-radius: 14px;
-      padding: 14px;
+      padding: 12px 14px;
       margin-bottom: 10px;
     }
 
@@ -139,7 +140,7 @@
       color: var(--yellow);
       letter-spacing: 0.6px;
       text-transform: uppercase;
-      margin-bottom: 10px;
+      margin-bottom: 8px;
       display: flex;
       justify-content: space-between;
       align-items: center;
@@ -151,8 +152,8 @@
       border: 1.5px solid var(--border);
       color: var(--text);
       border-radius: 10px;
-      padding: 11px 12px;
-      font-size: 15px;
+      padding: 10px 12px;
+      font-size: 16px; /* >= 16px évite le zoom auto iOS/Android */
       font-family: 'Inter', sans-serif;
       outline: none;
     }
@@ -168,7 +169,7 @@
       background: var(--input);
       border: 2px solid var(--border);
       border-radius: 12px;
-      padding: 10px 6px;
+      padding: 9px 5px;
       text-align: center;
       cursor: pointer;
       font-size: 12px;
@@ -176,7 +177,7 @@
       line-height: 1.25;
       transition: 0.15s;
     }
-    .p-pill span { display: block; font-size: 20px; margin-bottom: 4px; }
+    .p-pill span { display: block; font-size: 19px; margin-bottom: 3px; }
     .p-pill.selected[data-val="Dort sur place"] { border-color: var(--green); background: rgba(16,185,129,0.18); color: #6ee7b7; }
     .p-pill.selected[data-val="Soirée uniquement"] { border-color: var(--yellow); background: rgba(255,214,0,0.18); color: var(--yellow); }
     .p-pill.selected[data-val="Ne vient pas"] { border-color: var(--red); background: rgba(239,68,68,0.18); color: #fca5a5; }
@@ -214,7 +215,7 @@
       cursor: pointer;
     }
     .s-val {
-      width: 46px !important;
+      width: 48px !important;
       padding: 6px 2px !important;
       text-align: center;
       font-weight: 800;
@@ -238,17 +239,18 @@
     }
     .submit-btn:disabled { opacity: 0.6; }
 
+    /* BANNIÈRE DISCRÈTE (SANS GROS CADRE BLOQUANT) */
     .banner {
-      padding: 10px 12px;
+      padding: 8px 12px;
       border-radius: 10px;
-      font-size: 13px;
+      font-size: 12px;
       font-weight: 600;
       margin-bottom: 10px;
       display: none;
     }
-    .banner.info { display: block; background: rgba(59,130,246,0.16); border: 1px solid #3B82F6; color: #93c5fd; }
-    .banner.success { display: block; background: rgba(16,185,129,0.16); border: 1px solid var(--green); color: #6ee7b7; }
-    .banner.error { display: block; background: rgba(239,68,68,0.16); border: 1px solid var(--red); color: #fca5a5; }
+    .banner.info { display: block; background: rgba(59,130,246,0.14); border: 1px solid rgba(59,130,246,0.4); color: #93c5fd; }
+    .banner.success { display: block; background: rgba(16,185,129,0.14); border: 1px solid rgba(16,185,129,0.4); color: #6ee7b7; }
+    .banner.error { display: block; background: rgba(239,68,68,0.14); border: 1px solid rgba(239,68,68,0.4); color: #fca5a5; }
 
     .maj-note { font-size: 11px; color: var(--green); margin-top: 6px; }
     .hidden { display: none !important; }
@@ -264,32 +266,37 @@
       background: var(--input);
       border: 1px solid var(--border);
       border-radius: 10px;
-      padding: 8px 4px;
+      padding: 7px 4px;
       text-align: center;
     }
-    .kpi b { font-family: 'Anton', sans-serif; font-size: 22px; color: var(--yellow); display: block; line-height: 1.1; }
+    .kpi b { font-family: 'Anton', sans-serif; font-size: 21px; color: var(--yellow); display: block; line-height: 1.1; }
     .kpi span { font-size: 10px; color: var(--muted); display: block; }
 
+    /* STOCK MAISON AVEC BOUTONS +/- (ZÉRO CLAVIER PAR DÉFAUT) */
     .stock-bar {
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 8px;
       background: rgba(255,214,0,0.06);
-      border: 1px dashed var(--yellow);
+      border: 1px dashed rgba(255,214,0,0.5);
       border-radius: 10px;
       padding: 8px 10px;
       margin-bottom: 10px;
       font-size: 11px;
+      font-weight: 700;
     }
-    .stock-bar input { padding: 6px 8px; font-size: 14px; font-weight: 700; margin-top: 3px; }
+    .stock-item { display: flex; flex-direction: column; gap: 5px; }
+    .stock-stepper { display: flex; align-items: center; justify-content: space-between; gap: 4px; }
+    .stock-stepper .s-btn { width: 30px; height: 30px; font-size: 17px; }
+    .stock-stepper .s-val { width: 38px !important; padding: 4px 2px !important; font-size: 15px !important; }
 
     .alert-box {
-      padding: 10px 12px;
+      padding: 9px 12px;
       border-radius: 10px;
       font-size: 12px;
       font-weight: 700;
       margin-bottom: 10px;
-      line-height: 1.4;
+      line-height: 1.35;
     }
     .alert-box.ok { background: rgba(16,185,129,0.15); border: 1px solid var(--green); color: #6ee7b7; }
     .alert-box.warn { background: rgba(239,68,68,0.15); border: 1px solid var(--red); color: #fca5a5; }
@@ -315,7 +322,7 @@
     }
     .f-tab.active { background: var(--yellow); color: #000; border-color: var(--yellow); }
 
-    /* LISTE CARTES INVITÉS MOBILE-FIRST (FINI LE TABLEAU ILLISIBLE) */
+    /* LISTE CARTES INVITÉS */
     .guest-list { display: flex; flex-direction: column; gap: 8px; }
     .g-item {
       background: var(--input);
@@ -335,7 +342,6 @@
     .g-name { font-weight: 800; font-size: 14px; }
     .g-badges { display: flex; align-items: center; gap: 5px; flex-wrap: wrap; }
 
-    /* BADGES LISIBLES ET STYLIÉS */
     .badge {
       padding: 3px 8px;
       border-radius: 6px;
@@ -357,7 +363,8 @@
       font-size: 12px;
       color: var(--muted);
     }
-    .g-note { font-style: italic; color: #d4d4d8; flex: 1; }
+    /* Texte note lisible (plus de code brut) */
+    .g-note { color: #e4e4e7; flex: 1; word-break: break-word; }
     .g-date { font-size: 10px; color: #71717a; white-space: nowrap; }
     .edit-mini {
       background: #2e2e3a;
@@ -391,6 +398,12 @@
     .m-row small { display: block; font-size: 10px; color: var(--muted); text-transform: uppercase; font-weight: 700; }
     .m-row p { font-size: 14px; font-weight: 700; margin-top: 2px; }
     .m-row a { color: var(--yellow); text-decoration: none; }
+
+    /* QUAND LE CLAVIER S'OUVRE : COMPACTAGE AUTOMATIQUE */
+    body.keyboard-open .hero { display: none; }
+    body.keyboard-open .hazard-tape { display: none; }
+    body.keyboard-open .admin-trigger { display: none; }
+    body.keyboard-open .container { padding-top: 8px; }
   </style>
 </head>
 <body>
@@ -447,16 +460,16 @@
               <small>Nombre apporté/prêté</small>
               <div class="stepper">
                 <button type="button" class="s-btn" onclick="step('bagsIn', -1)">−</button>
-                <input type="number" id="bagsIn" class="s-val" min="0" max="20" value="0" />
+                <input type="number" id="bagsIn" class="s-val" min="0" max="20" value="0" inputmode="numeric" />
                 <button type="button" class="s-btn" onclick="step('bagsIn', 1)">+</button>
               </div>
             </div>
             <div class="gear-box">
-              <strong> Airbed / Matelas</strong>
+              <strong>🛏️ Airbed / Matelas</strong>
               <small>Nb de places (1 ou 2)</small>
               <div class="stepper">
                 <button type="button" class="s-btn" onclick="step('mattressIn', -1)">−</button>
-                <input type="number" id="mattressIn" class="s-val" min="0" max="20" value="0" />
+                <input type="number" id="mattressIn" class="s-val" min="0" max="20" value="0" inputmode="numeric" />
                 <button type="button" class="s-btn" onclick="step('mattressIn', 1)">+</button>
               </div>
             </div>
@@ -489,15 +502,23 @@
           <div class="kpi"><b id="kMat">0</b><span>Pl. Matelas</span></div>
         </div>
 
-        <!-- STOCK MAISON -->
+        <!-- STOCK MAISON AVEC BOUTONS +/- (PAS DE CLAVIER INUTILE) -->
         <div class="stock-bar">
-          <div>
-            🏠 Sacs maison :
-            <input type="number" id="stockBags" min="0" value="0" onchange="renderAdmin()" />
+          <div class="stock-item">
+            <span>🏠 Sacs maison</span>
+            <div class="stock-stepper">
+              <button type="button" class="s-btn" onclick="stepStock('stockBags', -1)">−</button>
+              <input type="number" id="stockBags" class="s-val" min="0" value="0" onchange="renderAdmin()" />
+              <button type="button" class="s-btn" onclick="stepStock('stockBags', 1)">+</button>
+            </div>
           </div>
-          <div>
-            🏠 Places lits/matelas maison :
-            <input type="number" id="stockMat" min="0" value="0" onchange="renderAdmin()" />
+          <div class="stock-item">
+            <span>🏠 Places maison</span>
+            <div class="stock-stepper">
+              <button type="button" class="s-btn" onclick="stepStock('stockMat', -1)">−</button>
+              <input type="number" id="stockMat" class="s-val" min="0" value="0" onchange="renderAdmin()" />
+              <button type="button" class="s-btn" onclick="stepStock('stockMat', 1)">+</button>
+            </div>
           </div>
         </div>
 
@@ -551,6 +572,15 @@
     let currentFilter = "ALL";
     let adminUnlocked = false;
 
+    // Détection ouverture clavier mobile pour libérer l'espace écran
+    if (window.visualViewport) {
+      const initialH = window.visualViewport.height;
+      window.visualViewport.addEventListener("resize", () => {
+        const isSmall = window.visualViewport.height < initialH * 0.78;
+        document.body.classList.toggle("keyboard-open", isSmall);
+      });
+    }
+
     // Infos Modale
     document.getElementById("mDate").textContent = PARTY_DATE;
     document.getElementById("mAddr").textContent = PARTY_ADDRESS;
@@ -575,7 +605,7 @@
         return;
       }
       if (!adminUnlocked) {
-        if (prompt("Code Orga Matys") !== ADMIN_PIN) return;
+        if (prompt("Code Orga Matys (1616) :") !== ADMIN_PIN) return;
         adminUnlocked = true;
       }
       gv.classList.add("hidden");
@@ -598,7 +628,19 @@
       inp.value = Math.max(0, (parseInt(inp.value, 10) || 0) + d);
     }
 
-    // Formatage date propre (évite "Sat Dec 05 2026 GMT+0100...")
+    function stepStock(id, d) {
+      step(id, d);
+      renderAdmin();
+    }
+
+    // Nettoyage texte (supprime toute balise HTML ou code accidentel dans les notes)
+    function sanitizeText(raw) {
+      if (!raw) return "";
+      const div = document.createElement("div");
+      div.textContent = String(raw);
+      return div.innerHTML.replace(/<[^>]*>?/gm, "").trim();
+    }
+
     function cleanDateStr(raw) {
       if (!raw) return "";
       const s = String(raw).trim();
@@ -614,7 +656,7 @@
     async function loadSheet() {
       const banner = document.getElementById("syncBanner");
       banner.className = "banner info";
-      banner.textContent = "⏳ Synchro avec Google Sheets...";
+      banner.textContent = "⏳ Synchro...";
       try {
         const res = await fetch(APPS_SCRIPT_URL);
         const json = await res.json();
@@ -624,7 +666,7 @@
         }
       } catch (e) {
         banner.className = "banner error";
-        banner.textContent = "⚠️ Hors-ligne : impossible de charger Google Sheets.";
+        banner.textContent = "⚠️ Hors-ligne : liste locale active.";
       }
       fillSelect();
       if (!document.getElementById("adminView").classList.contains("hidden")) renderAdmin();
@@ -660,7 +702,7 @@
 
       if (g && (g.presence || g.lastUpdate)) {
         msg.classList.remove("hidden");
-        msg.textContent = `✏️ Déjà répondu${g.lastUpdate ? " (" + cleanDateStr(g.lastUpdate) + ")" : ""} — tu peux tout modifier.`;
+        msg.textContent = `✏️ Déjà répondu${g.lastUpdate ? " (" + cleanDateStr(g.lastUpdate) + ")" : ""} — modifiable.`;
       } else {
         msg.classList.add("hidden");
       }
@@ -709,7 +751,6 @@
       }
     };
 
-    // Filtres Orga
     document.querySelectorAll(".f-tab").forEach(tab => {
       tab.onclick = () => {
         document.querySelectorAll(".f-tab").forEach(t => t.classList.remove("active"));
@@ -733,7 +774,6 @@
       document.getElementById("kBags").textContent = bags;
       document.getElementById("kMat").textContent = mat;
 
-      // Calcul manquecouchages (stock maison à 0 par défaut)
       const sBags = parseInt(document.getElementById("stockBags").value, 10) || 0;
       const sMat = parseInt(document.getElementById("stockMat").value, 10) || 0;
       const totalBags = bags + sBags;
@@ -744,19 +784,18 @@
       const alertEl = document.getElementById("dodoAlert");
       if (sleep === 0) {
         alertEl.className = "alert-box ok";
-        alertEl.textContent = "🛏️ Aucun dormeur confirmé pour le moment.";
+        alertEl.textContent = "🛏️ Aucun dormeur confirmé.";
       } else if (missBags === 0 && missMat === 0) {
         alertEl.className = "alert-box ok";
-        alertEl.textContent = `✅ OK pour ${sleep} dormeur(s) : ${totalBags} sac(s) et ${totalMat} place(s) matelas au total.`;
+        alertEl.textContent = `✅ OK pour ${sleep} dormeur(s) : ${totalBags} sac(s) et ${totalMat} place(s) matelas.`;
       } else {
         alertEl.className = "alert-box warn";
         const m = [];
         if (missBags > 0) m.push(`${missBags} sac(s)`);
         if (missMat > 0) m.push(`${missMat} place(s) matelas`);
-        alertEl.textContent = `⚠️ Pour ${sleep} dormeur(s) (dispo: ${totalBags} sacs, ${totalMat} pl. matelas), il manque : ${m.join(" + ")}.`;
+        alertEl.textContent = `⚠️ ${sleep} dormeur(s) (dispo : ${totalBags} sacs, ${totalMat} pl. matelas) — manque : ${m.join(" + ")}.`;
       }
 
-      // Filtrage liste
       const listEl = document.getElementById("adminList");
       listEl.innerHTML = "";
       const filtered = guests.filter(g => {
@@ -771,21 +810,22 @@
         else if (g.presence === "Soirée uniquement") { bCls = "b-party"; bTxt = "🎉 Soirée"; }
         else if (g.presence === "Ne vient pas") { bCls = "b-no"; bTxt = "❌ Absent"; }
 
+        const safeNote = sanitizeText(g.notes);
         const card = document.createElement("div");
         card.className = "g-item";
         card.innerHTML = `
           <div class="g-top">
-            <span class="g-name">${g.name}</span>
+            <span class="g-name">${sanitizeText(g.name)}</span>
             <div class="g-badges">
               <span class="badge ${bCls}">${bTxt}</span>
               <span class="badge b-gear">🎒 ${g.sleepingBags || 0}</span>
               <span class="badge b-gear">🛏️ ${g.mattresses || 0} pl.</span>
-              <button class="edit-mini" onclick="editGuest('${g.name.replace(/'/g, "\\'")}')">✏️</button>
+              <button class="edit-mini" onclick="editGuest('${g.name.replace(/'/g, "\'")}')">✏️</button>
             </div>
           </div>
-          ${(g.notes || g.lastUpdate) ? `
+          ${(safeNote || g.lastUpdate) ? `
           <div class="g-meta">
-            <span class="g-note">${g.notes || ""}</span>
+            <span class="g-note">${safeNote}</span>
             <span class="g-date">${cleanDateStr(g.lastUpdate)}</span>
           </div>` : ""}
         `;
